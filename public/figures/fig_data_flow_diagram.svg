@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 530" width="1100" height="530" style="background:#ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <rect width="1100" height="530" fill="#ffffff" />
+
+  <defs>
+    <marker id="dfdArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+    </marker>
+    <marker id="blueDfd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+    <marker id="greenDfd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="redDfd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <!-- Figure Title Header -->
+  <text x="550" y="30" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle" letter-spacing="0.5">
+    Fig. 3. Hierarchical Telemetry and Control Data Flow Diagram (DFD Level-0 &amp; Level-1)
+  </text>
+  <line x1="50" y1="42" x2="1050" y2="42" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- ==================== ROW 1: SENSING & TELEMETRY ==================== -->
+
+  <!-- Entity 1: Paddy Field Root Zone -->
+  <g transform="translate(50, 70)">
+    <rect width="150" height="74" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+    <text x="75" y="24" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">[Entity] Root Zone</text>
+    <text x="75" y="42" font-size="9.5" fill="#0284c7" text-anchor="middle">Perched Water Table</text>
+    <text x="75" y="58" font-size="8.5" fill="#64748b" text-anchor="middle">Puddled Soil (0–20 cm)</text>
+  </g>
+
+  <!-- Signal: Entity 1 to Process 1.0 -->
+  <path d="M 200 107 L 275 107" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#blueDfd)" />
+  <rect x="206" y="96" width="62" height="18" rx="3" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
+  <text x="237" y="109" font-size="8.5" font-weight="bold" fill="#0284c7" text-anchor="middle">Echo ToF</text>
+
+  <!-- Process 1.0: Waveguide Sampling (Substation HC-SR04) -->
+  <g transform="translate(275, 70)">
+    <rect width="185" height="74" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+    <text x="92" y="24" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">1.0 Waveguide Sampling</text>
+    <text x="92" y="42" font-size="9" fill="#475569" text-anchor="middle">HC-SR04 Pulse-Burst Median</text>
+    <text x="92" y="58" font-size="8.5" fill="#64748b" text-anchor="middle">WL_i = 35.0 - d_i (cm)</text>
+  </g>
+
+  <!-- Signal: Process 1.0 to Process 2.0 -->
+  <path d="M 460 107 L 535 107" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#dfdArrow)" />
+  <rect x="466" y="96" width="62" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="497" y="109" font-size="8.5" font-weight="bold" fill="#334155" text-anchor="middle">Filtered WL_i</text>
+
+  <!-- Process 2.0: Telemetry Framing & Transmission -->
+  <g transform="translate(535, 70)">
+    <rect width="185" height="74" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+    <text x="92" y="24" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">2.0 Telemetry Framing</text>
+    <text x="92" y="42" font-size="9" fill="#475569" text-anchor="middle">ESP-NOW 2.4 GHz Broadcast</text>
+    <text x="92" y="58" font-size="8.5" fill="#64748b" text-anchor="middle">Payload with CRC32 Check</text>
+  </g>
+
+  <!-- Arrow down from Process 2.0 to Process 3.0 (Over-the-Air ESP-NOW Link) -->
+  <path d="M 627 144 L 627 205" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#blueDfd)" />
+  <rect x="635" y="165" width="130" height="18" rx="3" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
+  <text x="700" y="178" font-size="8.5" font-weight="bold" fill="#0284c7" text-anchor="middle">S₁–S₄ RF Broadcast Vector</text>
+
+  <!-- ==================== ROW 2: DATA LOGGING & SPATIAL CONSENSUS ==================== -->
+
+  <!-- Data Store D2: Telemetry Log Buffer -->
+  <g transform="translate(195, 205)">
+    <line x1="0" y1="0" x2="185" y2="0" stroke="#0f172a" stroke-width="2" />
+    <line x1="0" y1="62" x2="185" y2="62" stroke="#0f172a" stroke-width="2" />
+    <rect width="185" height="62" fill="#f8fafc" />
+    <text x="92" y="24" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">D2: Telemetry Log Buffer</text>
+    <text x="92" y="42" font-size="9" fill="#475569" text-anchor="middle">Circular Buffer (15,168 records)</text>
+    <text x="92" y="54" font-size="8" fill="#64748b" text-anchor="middle">Flash / Non-Volatile Storage</text>
+  </g>
+
+  <!-- Bi-directional link between D2 and Process 3.0 -->
+  <path d="M 525 236 L 380 236" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#dfdArrow)" />
+  <rect x="408" y="226" width="90" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="453" y="239" font-size="8.5" fill="#475569" text-anchor="middle">Historical Logging</text>
+
+  <!-- Process 3.0: Spatial Consensus Engine -->
+  <g transform="translate(525, 198)">
+    <rect width="205" height="82" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+    <text x="102" y="24" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">3.0 Spatial Consensus</text>
+    <text x="102" y="42" font-size="9" fill="#1e40af" text-anchor="middle">Median Absolute Deviation (MAD)</text>
+    <text x="102" y="57" font-size="9" fill="#1e40af" text-anchor="middle">Modified Z-Score: |M_i| ≤ 3.5</text>
+    <text x="102" y="73" font-size="8.5" font-weight="bold" fill="#2563eb" text-anchor="middle">Output: WL_consensus</text>
+  </g>
+
+  <!-- Arrow down from Process 3.0 to Process 4.0 -->
+  <path d="M 627 280 L 627 340" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#blueDfd)" />
+  <rect x="635" y="301" width="105" height="18" rx="3" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="687" y="314" font-size="8.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">WL_consensus (cm)</text>
+
+  <!-- ==================== ROW 3: DECISION MATRIX & ACTUATION ==================== -->
+
+  <!-- Data Store D1: Phenological Matrix -->
+  <g transform="translate(195, 345)">
+    <line x1="0" y1="0" x2="185" y2="0" stroke="#0f172a" stroke-width="2" />
+    <line x1="0" y1="62" x2="185" y2="62" stroke="#0f172a" stroke-width="2" />
+    <rect width="185" height="62" fill="#f8fafc" />
+    <text x="92" y="24" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">D1: Phenological Matrix</text>
+    <text x="92" y="42" font-size="9" fill="#475569" text-anchor="middle">BRRI dhan29 6-Stage Thresholds</text>
+    <text x="92" y="54" font-size="8" fill="#64748b" text-anchor="middle">WL_trigger &amp; Target Flood Tables</text>
+  </g>
+
+  <!-- Signal from D1 to Process 4.0 -->
+  <path d="M 380 376 L 525 376" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#dfdArrow)" />
+  <rect x="408" y="366" width="90" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="453" y="379" font-size="8.5" fill="#475569" text-anchor="middle">Stage AWD Rules</text>
+
+  <!-- Process 4.0: Phenological Evaluator -->
+  <g transform="translate(525, 340)">
+    <rect width="205" height="82" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+    <text x="102" y="24" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">4.0 Phenological Evaluator</text>
+    <text x="102" y="42" font-size="9" fill="#92400e" text-anchor="middle">Establishment &amp; Flow: Non-AWD</text>
+    <text x="102" y="57" font-size="9" fill="#92400e" text-anchor="middle">Tillering &amp; Grain: Safe AWD-15</text>
+    <text x="102" y="73" font-size="8.5" font-weight="bold" fill="#b45309" text-anchor="middle">Trigger Check: WL ≤ WL_trigger</text>
+  </g>
+
+  <!-- Signal: Process 4.0 to Process 5.0 -->
+  <path d="M 730 381 L 795 381" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#dfdArrow)" />
+  <rect x="733" y="369" width="60" height="18" rx="3" fill="#ffffff" stroke="#fed7aa" stroke-width="1" />
+  <text x="763" y="382" font-size="8" font-weight="bold" fill="#b45309" text-anchor="middle">Demand</text>
+
+  <!-- Process 5.0: Safety & Contactor Gating -->
+  <g transform="translate(795, 340)">
+    <rect width="180" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+    <text x="90" y="24" font-size="10.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">5.0 Safety &amp; Gating</text>
+    <text x="90" y="42" font-size="8.5" fill="#991b1b" text-anchor="middle">Anti-cycling: Δt ≥ 60 min</text>
+    <text x="90" y="57" font-size="8.5" fill="#991b1b" text-anchor="middle">Max Run Limit: 45 min</text>
+    <text x="90" y="73" font-size="8.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">PC817 Optocoupler Isolation</text>
+  </g>
+
+  <!-- ==================== ENTITY 2 & CLOSED-LOOP RETURN ==================== -->
+
+  <!-- Entity 2: 3.7 kW Tubewell Pump (Placed above Process 5.0 on Row 2) -->
+  <g transform="translate(795, 198)">
+    <rect width="180" height="82" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+    <text x="90" y="25" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">[Entity] 3.7 kW Pump</text>
+    <text x="90" y="44" font-size="9" fill="#166534" text-anchor="middle">LC1D18 Magnetic Contactor</text>
+    <text x="90" y="59" font-size="8.5" fill="#14532d" text-anchor="middle">400V 3-Phase Tubewell Discharge</text>
+    <text x="90" y="73" font-size="8" font-weight="bold" fill="#15803d" text-anchor="middle">Discharge: Q = 18.0 L/s</text>
+  </g>
+
+  <!-- Actuation Trigger from Process 5.0 UP to Entity 2 -->
+  <path d="M 885 340 L 885 280" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#redDfd)" />
+  <rect x="895" y="300" width="85" height="18" rx="3" fill="#ffffff" stroke="#fecaca" stroke-width="1" />
+  <text x="937" y="313" font-size="8.5" font-weight="bold" fill="#dc2626" text-anchor="middle">Relay Fire</text>
+
+  <!-- Hydraulic Closed-Loop Return: Pump Discharge back to Paddy Field Root Zone -->
+  <!-- Clean unblocked routing: from pump left edge at (795, 239) down to y=480, across to Root Zone (125, 480) up to Root Zone bottom (125, 144) -->
+  <path d="M 975 239 L 1020 239 L 1020 480 L 125 480 L 125 144" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#greenDfd)" />
+
+  <!-- Hydraulic Refill Banner on bottom runway -->
+  <rect x="370" y="468" width="410" height="24" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="575" y="484" font-size="10" font-weight="bold" fill="#15803d" text-anchor="middle">
+    Hydraulic Irrigation Refill: Standing Flood (3 to 5 cm Depth)
+  </text>
+</svg>
