@@ -27,9 +27,7 @@ import {
   Terminal,
   X,
   Zap,
-  PanelLeftClose,
-  PanelLeft,
-} from 'lucide-react';
+  } from 'lucide-react';
 
 // Heavy, rarely-first-visited views and modals are code-split so KaTeX, jsPDF, JSZip and the
 // manuscript only download when the user opens them.
@@ -49,20 +47,20 @@ const TabFallback = () => (
 );
 
 export function App() {
-  const { activeTab, setActiveTab, compareMode, setCompareMode, theme, isSidebarOpen, toggleSidebar, isEquationsModalOpen, isTutorialModalOpen, isCitationModalOpen, isExportModalOpen, isCalendarModalOpen } = useSimulatorStore(
-    useShallow((s) => ({ activeTab: s.activeTab, setActiveTab: s.setActiveTab, compareMode: s.compareMode, setCompareMode: s.setCompareMode, theme: s.theme, isSidebarOpen: s.isSidebarOpen, toggleSidebar: s.toggleSidebar, isEquationsModalOpen: s.isEquationsModalOpen, isTutorialModalOpen: s.isTutorialModalOpen, isCitationModalOpen: s.isCitationModalOpen, isExportModalOpen: s.isExportModalOpen, isCalendarModalOpen: s.isCalendarModalOpen }))
+  const { activeTab, setActiveTab, compareMode, setCompareMode, theme, isSidebarOpen, isEquationsModalOpen, isTutorialModalOpen, isCitationModalOpen, isExportModalOpen, isCalendarModalOpen } = useSimulatorStore(
+    useShallow((s) => ({ activeTab: s.activeTab, setActiveTab: s.setActiveTab, compareMode: s.compareMode, setCompareMode: s.setCompareMode, theme: s.theme, isSidebarOpen: s.isSidebarOpen, isEquationsModalOpen: s.isEquationsModalOpen, isTutorialModalOpen: s.isTutorialModalOpen, isCitationModalOpen: s.isCitationModalOpen, isExportModalOpen: s.isExportModalOpen, isCalendarModalOpen: s.isCalendarModalOpen }))
   );
   const [isSidebarMobileOpen, setIsSidebarMobileOpen] = useState(false);
 
   const tabs: { id: ActiveTab; label: string; icon: React.FC<{ className?: string }> }[] = [
-    { id: 'diagram', label: 'Field & System Diagram', icon: Cpu },
-    { id: 'conditions', label: 'ESP Conditions & Firmware', icon: Terminal },
-    { id: 'charts', label: 'Time-Series Charts', icon: BarChart3 },
-    { id: 'power', label: 'Pump Energy & Cost', icon: Zap },
-    { id: 'research', label: 'Research Figures (1-9)', icon: FileCheck2 },
-    { id: 'outliers', label: 'Outlier Rejection Log', icon: Filter },
-    { id: 'results', label: 'Results & Performance Audit', icon: Activity },
-    { id: 'thesis', label: 'Research Paper & Thesis', icon: BookOpen },
+    { id: 'diagram', label: 'Field & System', icon: Cpu },
+    { id: 'conditions', label: 'Firmware', icon: Terminal },
+    { id: 'charts', label: 'Charts', icon: BarChart3 },
+    { id: 'power', label: 'Energy & Cost', icon: Zap },
+    { id: 'research', label: 'Figures', icon: FileCheck2 },
+    { id: 'outliers', label: 'Outliers', icon: Filter },
+    { id: 'results', label: 'Results', icon: Activity },
+    { id: 'thesis', label: 'Paper', icon: BookOpen },
   ];
 
   return (
@@ -79,7 +77,7 @@ export function App() {
           <button
             onClick={() => setIsSidebarMobileOpen(!isSidebarMobileOpen)}
             className="p-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl flex items-center justify-center"
-            title="Toggle Parameter Controls"
+            title="Toggle Parameter Controls" aria-label="Toggle Parameter Controls"
           >
             {isSidebarMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -114,21 +112,6 @@ export function App() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3 no-print">
             {/* Tab navigation pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full">
-              {/* Desktop Sidebar Toggle Pill */}
-              <button
-                onClick={toggleSidebar}
-                className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-semibold cursor-pointer transition-colors shadow-sm shrink-0"
-                title={isSidebarOpen ? 'Hide Parameters (Expand Workspace)' : 'Show Parameters'}
-              >
-                {isSidebarOpen ? (
-                  <PanelLeftClose className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <PanelLeft className="w-3.5 h-3.5 text-emerald-400" />
-                )}
-                <span className="text-[11px] hidden xl:inline">
-                  {isSidebarOpen ? 'Hide Controls' : 'Controls'}
-                </span>
-              </button>
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;

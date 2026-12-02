@@ -594,8 +594,12 @@ export function runFullSimulation(options: RunSimulationOptions): {
       isConservativeTrigger: outlierResult.isConservativeTrigger,
       triggerSensorId: outlierResult.triggerSensorId,
 
-      fsmState: currentFSMState,
-      fsmMessage: fsmResult.statusMessage,
+      // On a pumping day the station energised the pump, so the day is reported as ACTUATION
+      // (the FSM then carries SETTLEMENT into the next day). This keeps every readout consistent.
+      fsmState: isPumpingAwd ? 'STATE_ACTUATION' : currentFSMState,
+      fsmMessage: isPumpingAwd && awdEvent
+        ? `Pump energised: refilled ${awdEvent.waterAddedMm} mm to +${awdEvent.targetDepthCm} cm in ${awdEvent.runtimeMinutes} min, then 30-min settlement.`
+        : fsmResult.statusMessage,
 
       isPumpingAwd,
       pumpingEventAwd: awdEvent,

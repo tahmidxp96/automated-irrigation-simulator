@@ -90,17 +90,17 @@ export const CalendarModal: React.FC = () => {
                 <h2 className="text-base sm:text-lg font-bold text-white">
                   Mymensingh Boro Season Climatology
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full">
                   Authentic ERA5-Land
                 </span>
               </div>
               <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
-                <Compass className="w-3.5 h-3.5 text-slate-500" />
+                <Compass className="w-3.5 h-3.5 text-slate-400" />
                 <span>Station: 24.7564° N, 90.4065° E (Mymensingh, Old Brahmaputra Floodplain)</span>
               </p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('calendar', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
@@ -165,7 +165,7 @@ export const CalendarModal: React.FC = () => {
 
             {/* Quick Presets for Current Year */}
             <div>
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
                 Curated Agronomic Presets for {yearFilter}:
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -193,7 +193,7 @@ export const CalendarModal: React.FC = () => {
                           {p.tag}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-snug line-clamp-2">
+                      <p className="text-xs text-slate-400 leading-snug line-clamp-2">
                         {p.description}
                       </p>
                     </button>
@@ -210,7 +210,7 @@ export const CalendarModal: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>Authentic Season Climatology Breakdown (Transplanting: {selectedDate})</span>
               </h3>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 {weatherSlice[0]?.date} to {weatherSlice[weatherSlice.length - 1]?.date}
               </span>
             </div>
@@ -225,7 +225,7 @@ export const CalendarModal: React.FC = () => {
                 <div className="text-lg font-mono font-bold text-white">
                   {totalPrecip.toFixed(1)} <span className="text-xs font-normal text-slate-400">mm</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Seasonal rainfall</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">Seasonal rainfall</div>
               </div>
 
               {/* Mean Temp */}
@@ -237,7 +237,7 @@ export const CalendarModal: React.FC = () => {
                 <div className="text-lg font-mono font-bold text-white">
                   {meanTemp.toFixed(1)} <span className="text-xs font-normal text-slate-400">°C</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">
+                <div className="text-[11px] text-slate-400 mt-0.5">
                   Min {minTemp}° / Max {maxTemp}°
                 </div>
               </div>
@@ -252,7 +252,7 @@ export const CalendarModal: React.FC = () => {
                   {meanSolar.toFixed(1)}{' '}
                   <span className="text-xs font-normal text-slate-400">MJ/m²</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Daily avg insolation</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">Daily avg insolation</div>
               </div>
 
               {/* Daylight Length */}
@@ -265,7 +265,7 @@ export const CalendarModal: React.FC = () => {
                   {meanDaylight.toFixed(1)}{' '}
                   <span className="text-xs font-normal text-slate-400">h/d</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Photoperiod length</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">Photoperiod length</div>
               </div>
 
               {/* Mist/Fog Days */}
@@ -277,7 +277,7 @@ export const CalendarModal: React.FC = () => {
                 <div className="text-lg font-mono font-bold text-white">
                   {mistDays} <span className="text-xs font-normal text-slate-400">days</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Jan-Feb morning fog</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">Jan-Feb morning fog</div>
               </div>
 
               {/* Reference ET0 */}
@@ -289,7 +289,7 @@ export const CalendarModal: React.FC = () => {
                 <div className="text-lg font-mono font-bold text-white">
                   {totalEt0.toFixed(0)} <span className="text-xs font-normal text-slate-400">mm</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Penman-Monteith</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">Penman-Monteith</div>
               </div>
             </div>
           </div>

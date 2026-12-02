@@ -50,7 +50,7 @@ export const EquationModal: React.FC = () => {
               <p className="text-xs text-slate-400">Formal specifications for ultrasonic physics, hydraulics, outlier rejection & agronomics</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('equations', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >

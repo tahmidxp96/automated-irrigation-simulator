@@ -121,15 +121,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig1-svg', 'Fig1_Total_Irrigation_Water')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig1-svg', 'Fig1_Total_Irrigation_Water')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -172,7 +172,7 @@ export const ResearchFigures: React.FC = () => {
               </text>
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 1. Total seasonal water application in BRRI dhan29 comparing continuous shallow flooding against automated safe-AWD (-15 cm threshold).
           </p>
         </div>
@@ -186,15 +186,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig2-svg', 'Fig2_Water_Productivity')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig2-svg', 'Fig2_Water_Productivity')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -236,7 +236,7 @@ export const ResearchFigures: React.FC = () => {
               <text x="325" y="250" fill="#cbd5e1" fontSize="11" fontWeight="600" textAnchor="middle">Automated AWD</text>
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 2. Physical water productivity based on potential BRRI dhan29 grain yield (7.2 t/ha).
           </p>
         </div>
@@ -250,15 +250,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig3-svg', 'Fig3_Events_Per_Month')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig3-svg', 'Fig3_Events_Per_Month')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -298,7 +298,7 @@ export const ResearchFigures: React.FC = () => {
               })}
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 3. Monthly irrigation frequency (AWD blue vs Conventional red) highlighting water relief during reproductive stages.
           </p>
         </div>
@@ -312,15 +312,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig4-svg', 'Fig4_Operating_Cost')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig4-svg', 'Fig4_Operating_Cost')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -351,7 +351,7 @@ export const ResearchFigures: React.FC = () => {
               </text>
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 4. Operating electricity cost comparison for irrigation pump motor at ৳{config.pump.electricityCost}/kWh. 4x sub-stations run autonomously on solar power with 0 grid draw.
           </p>
         </div>
@@ -365,15 +365,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig5-svg', 'Fig5_PDR_vs_Canopy')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig5-svg', 'Fig5_PDR_vs_Canopy')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -414,7 +414,7 @@ export const ResearchFigures: React.FC = () => {
               />
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 5. Dual-axis verification confirming robust 2.4 GHz ESP-NOW wireless link (PDR &gt; 95%) despite increasing rice canopy attenuation.
           </p>
         </div>
@@ -428,15 +428,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig7-svg', 'Fig7_Box_Plot')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig7-svg', 'Fig7_Box_Plot')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -492,7 +492,7 @@ export const ResearchFigures: React.FC = () => {
               })}
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 7. Tukey box plots representing measurement distribution, interquartile range (IQR), and anomalous outliers per sub-station.
           </p>
         </div>
@@ -506,15 +506,15 @@ export const ResearchFigures: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => downloadSvg('fig9-svg', 'Fig9_Sensor_Agreement')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download SVG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download SVG" aria-label="Download SVG"
               >
                 <FileCode className="w-3 h-3 text-sky-400" /> SVG
               </button>
               <button
                 onClick={() => downloadPng300Dpi('fig9-svg', 'Fig9_Sensor_Agreement')}
-                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[10px] flex items-center gap-1"
-                title="Download 300 DPI PNG"
+                className="p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 border border-slate-700 text-[11px] flex items-center gap-1"
+                title="Download 300 DPI PNG" aria-label="Download 300 DPI PNG"
               >
                 <ImageIcon className="w-3 h-3 text-emerald-400" /> PNG 300DPI
               </button>
@@ -547,7 +547,7 @@ export const ResearchFigures: React.FC = () => {
               ))}
             </svg>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2 italic font-serif">
+          <p className="text-[11px] text-slate-400 mt-2 italic font-serif">
             Fig 9. Sensor parity scatter analysis demonstrating high inter-node correlation along the 1:1 reference line.
           </p>
         </div>

@@ -46,7 +46,7 @@ export const CitationModal: React.FC = () => {
               <p className="text-xs text-slate-400">Version 1.0.0 • Released September 2026</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('citation', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
@@ -107,7 +107,7 @@ export const CitationModal: React.FC = () => {
                 {copied ? 'Copied' : 'Copy BibTeX'}
               </button>
             </div>
-            <pre className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono leading-relaxed text-emerald-400 overflow-x-auto select-all">
+            <pre className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono leading-relaxed text-emerald-400 overflow-x-auto select-all">
               {bibtexText}
             </pre>
           </div>

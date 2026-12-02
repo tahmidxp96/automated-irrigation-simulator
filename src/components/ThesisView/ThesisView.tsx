@@ -95,7 +95,7 @@ const MathView: React.FC<KaTeXProps> = ({ math, block = false, eqNum }) => {
           ({eqNum})
         </span>
       )}
-      <div className="absolute right-2 top-0 opacity-0 group-hover:opacity-100 transition-opacity bg-neutral-800 text-white px-1.5 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 shadow">
+      <div className="absolute right-2 top-0 opacity-0 group-hover:opacity-100 transition-opacity bg-neutral-800 text-white px-1.5 py-0.5 rounded text-[11px] font-sans flex items-center gap-1 shadow">
         {copied ? <Check className="w-2.5 h-2.5" /> : <Copy className="w-2.5 h-2.5" />}
         <span>{copied ? 'Copied' : 'TeX'}</span>
       </div>
@@ -698,15 +698,15 @@ export const ThesisView: React.FC = () => {
             aria-label="Toggle Project Files"
           >
             <Folder className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="hidden sm:inline text-[11px] font-mono">{showFileTree ? 'Hide Files' : 'Files'}</span>
+            <span className="hidden sm:inline text-xs font-mono">{showFileTree ? 'Hide Files' : 'Files'}</span>
           </button>
 
           <div className="flex items-center gap-1.5">
             <div className="w-6 h-6 rounded-md bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold text-xs shadow">
-              OL
+              TeX
             </div>
             <span className="font-semibold text-xs text-white hidden md:inline tracking-tight">
-              Overleaf TeX Studio
+              Manuscript Studio
             </span>
           </div>
 
@@ -714,7 +714,7 @@ export const ThesisView: React.FC = () => {
           {(viewMode !== 'preview' || showFileTree) && (
             <div className="hidden sm:flex items-center gap-1 px-2 py-0.5 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-slate-300">
               <FileCode className="w-3 h-3 text-emerald-400" />
-              <span className="font-medium text-[10px] truncate max-w-[120px]">
+              <span className="font-medium text-[11px] truncate max-w-[120px]">
                 {activeFile}
               </span>
             </div>
@@ -732,7 +732,7 @@ export const ThesisView: React.FC = () => {
                   ? 'bg-emerald-600 text-white font-bold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
-              title="View formatted publication paper"
+              title="View formatted publication paper" aria-label="View formatted publication paper"
             >
               <Eye className="w-3 h-3" />
               <span>Paper</span>
@@ -747,7 +747,7 @@ export const ThesisView: React.FC = () => {
                   ? 'bg-emerald-600 text-white font-bold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
-              title="Split view (LaTeX code + Paper)"
+              title="Split view (LaTeX code + Paper)" aria-label="Split view (LaTeX code + Paper)"
             >
               <Columns className="w-3 h-3" />
               <span>Split</span>
@@ -762,7 +762,7 @@ export const ThesisView: React.FC = () => {
                   ? 'bg-emerald-600 text-white font-bold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
-              title="LaTeX source code editor"
+              title="LaTeX source code editor" aria-label="LaTeX source code editor"
             >
               <Code2 className="w-3 h-3" />
               <span>LaTeX</span>
@@ -774,7 +774,7 @@ export const ThesisView: React.FC = () => {
             <button
               onClick={handleRecompile}
               disabled={isCompiling}
-              title="Recompile LaTeX (Ctrl+Enter)"
+              title="Recompile LaTeX (Ctrl+Enter)" aria-label="Recompile LaTeX (Ctrl+Enter)"
               className="px-2.5 py-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition-all cursor-pointer disabled:opacity-50"
             >
               {isCompiling ? (
@@ -807,11 +807,11 @@ export const ThesisView: React.FC = () => {
           {/* Layout Toggle (Two-column IEEE vs Single-column) */}
           <button
             onClick={() => setIsTwoColumn(!isTwoColumn)}
-            title={isTwoColumn ? 'Switch to Single-Column' : 'Switch to IEEE Two-Column'}
+            title={isTwoColumn ? 'Switch to Single-Column' : 'Switch to IEEE Two-Column'} aria-label={isTwoColumn ? 'Switch to Single-Column' : 'Switch to IEEE Two-Column'}
             className="p-1.5 bg-slate-950 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800 transition-colors hidden md:flex items-center gap-1 text-xs cursor-pointer"
           >
             <Layout className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-[11px] font-mono">
+            <span className="text-xs font-mono">
               {isTwoColumn ? '2-Col' : '1-Col'}
             </span>
           </button>
@@ -819,11 +819,11 @@ export const ThesisView: React.FC = () => {
           {/* Download PDF via browser print dialog */}
           <button
             onClick={handlePrintPdf}
-            title="Print or Save PDF (Cmd+P)"
+            title="Print or Save PDF (Cmd+P)" aria-label="Print or Save PDF (Cmd+P)"
             className="px-2.5 py-1.5 bg-slate-950 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer hover:text-sky-300"
           >
             <Printer className="w-3.5 h-3.5 text-sky-400" />
-            <span className="hidden sm:inline text-[11px]">Print PDF</span>
+            <span className="hidden sm:inline text-xs">Print PDF</span>
           </button>
 
           {/* Export to Word (.docx / .doc) dropdown */}
@@ -831,7 +831,7 @@ export const ThesisView: React.FC = () => {
             <button
               onClick={() => setShowWordMenu(!showWordMenu)}
               disabled={isExportingWord !== null}
-              title="Export to Word (.docx / .doc)"
+              title="Export to Word (.docx / .doc)" aria-label="Export to Word (.docx / .doc)"
               className="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-50"
             >
               {isExportingWord ? (
@@ -839,7 +839,7 @@ export const ThesisView: React.FC = () => {
               ) : (
                 <FileText className="w-3.5 h-3.5" />
               )}
-              <span className="hidden sm:inline text-[11px]">Word</span>
+              <span className="hidden sm:inline text-xs">Word</span>
               <ChevronDown className="w-3 h-3 opacity-70" />
             </button>
 
@@ -851,7 +851,7 @@ export const ThesisView: React.FC = () => {
                 >
                   <FileText className="w-4 h-4 text-blue-400 shrink-0" />
                   <div>
-                    <div className="font-semibold text-[11px]">Word Document (.docx)</div>
+                    <div className="font-semibold text-xs">Word Document (.docx)</div>
                     <div className="text-[9.5px] text-slate-400">OpenXML standard with images</div>
                   </div>
                 </button>
@@ -861,7 +861,7 @@ export const ThesisView: React.FC = () => {
                 >
                   <File className="w-4 h-4 text-sky-400 shrink-0" />
                   <div>
-                    <div className="font-semibold text-[11px]">Word Document (.doc)</div>
+                    <div className="font-semibold text-xs">Word Document (.doc)</div>
                     <div className="text-[9.5px] text-slate-400">Universal & Google Docs format</div>
                   </div>
                 </button>
@@ -873,11 +873,11 @@ export const ThesisView: React.FC = () => {
           <button
             onClick={handleDownloadZipBundle}
             disabled={isZipping}
-            title="Download complete LaTeX bundle with figures (.zip)"
+            title="Download complete LaTeX bundle with figures (.zip)" aria-label="Download complete LaTeX bundle with figures (.zip)"
             className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-medium border border-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="hidden lg:inline text-[11px]">
+            <span className="hidden lg:inline text-xs">
               {isZipping ? 'Zipping...' : 'LaTeX ZIP'}
             </span>
           </button>
@@ -885,7 +885,7 @@ export const ThesisView: React.FC = () => {
           {/* Fullscreen Mode Toggle */}
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            title={isFullscreen ? 'Exit Full Screen (Esc)' : 'Enter Full Screen'}
+            title={isFullscreen ? 'Exit Full Screen (Esc)' : 'Enter Full Screen'} aria-label={isFullscreen ? 'Exit Full Screen (Esc)' : 'Enter Full Screen'}
             className="p-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 rounded-lg transition-colors flex items-center gap-1 text-xs cursor-pointer"
           >
             {isFullscreen ? (
@@ -900,12 +900,12 @@ export const ThesisView: React.FC = () => {
       {/* Compiler Logs Drawer */}
       {showLogs && (
         <div className="bg-slate-900 border-b border-slate-800 p-3 text-xs font-mono text-slate-300 max-h-48 overflow-y-auto shrink-0 space-y-1 select-text">
-          <div className="flex items-center justify-between pb-1 border-b border-slate-800 text-slate-400 text-[11px]">
+          <div className="flex items-center justify-between pb-1 border-b border-slate-800 text-slate-400 text-xs">
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2024) Compilation Transcript
             </span>
-            <button
+            <button aria-label="Close"
               onClick={() => setShowLogs(false)}
               className="text-slate-400 hover:text-white p-0.5 rounded"
             >
@@ -930,7 +930,7 @@ export const ThesisView: React.FC = () => {
         {showFileTree && (
           <aside className="w-56 shrink-0 bg-slate-900/90 border-r border-slate-800 flex flex-col no-print select-none transition-all duration-200">
           {/* Explorer Tabs */}
-          <div className="flex items-center border-b border-slate-800 text-[11px] font-mono">
+          <div className="flex items-center border-b border-slate-800 text-xs font-mono">
             <button
               onClick={() => setSidebarTab('files')}
               className={`flex-1 py-2 px-3 flex items-center justify-center gap-1.5 transition-colors ${
@@ -958,7 +958,7 @@ export const ThesisView: React.FC = () => {
           {/* Files Tree Tab */}
           {sidebarTab === 'files' ? (
             <div className="flex-1 overflow-y-auto p-2 space-y-1 select-none">
-              <div className="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-slate-500 flex items-center justify-between">
+              <div className="px-2 py-1 text-[11px] uppercase font-bold tracking-wider text-slate-400 flex items-center justify-between">
                 <span>Source Files</span>
                 <span className="text-[9px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">TeX Live 2024</span>
               </div>
@@ -966,7 +966,7 @@ export const ThesisView: React.FC = () => {
               {/* main.tex */}
               <button
                 onClick={() => setActiveFile('main.tex')}
-                className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between font-mono text-[11px] transition-colors ${
+                className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between font-mono text-xs transition-colors ${
                   activeFile === 'main.tex'
                     ? 'bg-emerald-600/20 text-emerald-300 font-bold border border-emerald-500/30'
                     : 'text-slate-300 hover:bg-slate-800'
@@ -976,13 +976,13 @@ export const ThesisView: React.FC = () => {
                   <FileCode className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span className="truncate">main.tex</span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-sans">493L</span>
+                <span className="text-[11px] text-slate-400 font-sans">493L</span>
               </button>
 
               {/* references.bib */}
               <button
                 onClick={() => setActiveFile('references.bib')}
-                className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between font-mono text-[11px] transition-colors ${
+                className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between font-mono text-xs transition-colors ${
                   activeFile === 'references.bib'
                     ? 'bg-emerald-600/20 text-emerald-300 font-bold border border-emerald-500/30'
                     : 'text-slate-300 hover:bg-slate-800'
@@ -992,12 +992,12 @@ export const ThesisView: React.FC = () => {
                   <FileText className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                   <span className="truncate">references.bib</span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-sans">22 refs</span>
+                <span className="text-[11px] text-slate-400 font-sans">22 refs</span>
               </button>
 
               {/* figures/ folder */}
               <div className="pt-2">
-                <div className="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-slate-500 flex items-center gap-1">
+                <div className="px-2 py-1 text-[11px] uppercase font-bold tracking-wider text-slate-400 flex items-center gap-1">
                   <Folder className="w-3 h-3 text-slate-400" />
                   <span>figures/ ({FIGURES_METADATA.length} items)</span>
                 </div>
@@ -1006,7 +1006,7 @@ export const ThesisView: React.FC = () => {
                     <button
                       key={fig.name}
                       onClick={() => setActiveFile(fig.name)}
-                      className={`w-full text-left px-2 py-1 rounded-md flex items-center gap-1.5 font-mono text-[11px] truncate transition-colors ${
+                      className={`w-full text-left px-2 py-1 rounded-md flex items-center gap-1.5 font-mono text-xs truncate transition-colors ${
                         activeFile === fig.name
                           ? 'bg-emerald-600/20 text-emerald-300 font-bold border border-emerald-500/30'
                           : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
@@ -1023,7 +1023,7 @@ export const ThesisView: React.FC = () => {
               <div className="pt-2">
                 <button
                   onClick={() => setActiveFile('README.txt')}
-                  className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 font-mono text-[11px] transition-colors ${
+                  className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 font-mono text-xs transition-colors ${
                     activeFile === 'README.txt'
                       ? 'bg-emerald-600/20 text-emerald-300 font-bold border border-emerald-500/30'
                       : 'text-slate-400 hover:bg-slate-800'
@@ -1035,7 +1035,7 @@ export const ThesisView: React.FC = () => {
               </div>
 
               {/* Project Stats Card */}
-              <div className="mt-4 p-2 bg-slate-950 rounded-xl border border-slate-800 text-[10px] font-mono text-slate-400 space-y-1">
+              <div className="mt-4 p-2 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-400 space-y-1">
                 <div className="flex justify-between">
                   <span>Engine:</span>
                   <span className="text-emerald-400 font-bold">pdfTeX 2024</span>
@@ -1057,7 +1057,7 @@ export const ThesisView: React.FC = () => {
           ) : (
             /* Tab Content 2: Document Outline */
             <div className="p-2 space-y-1 overflow-y-auto flex-1 text-xs">
-              <div className="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-slate-500">
+              <div className="px-2 py-1 text-[11px] uppercase font-bold tracking-wider text-slate-400">
                 Document Sections
               </div>
               <nav className="space-y-0.5">
@@ -1065,7 +1065,7 @@ export const ThesisView: React.FC = () => {
                   <button
                     key={sec.id}
                     onClick={() => scrollToSection(sec.id)}
-                    className={`w-full text-left px-2 py-1.5 rounded-lg text-[11px] font-medium transition-colors flex items-center justify-between ${
+                    className={`w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${
                       activeSection === sec.id
                         ? 'bg-emerald-600/20 text-emerald-300 font-bold border border-emerald-500/30'
                         : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
@@ -1092,11 +1092,11 @@ export const ThesisView: React.FC = () => {
           >
             {/* Editor Sub-Header */}
             <div className="h-9 bg-slate-900/70 border-b border-slate-800 px-3 flex items-center justify-between shrink-0 select-none text-xs">
-              <div className="flex items-center gap-2 font-mono text-slate-300 text-[11px]">
+              <div className="flex items-center gap-2 font-mono text-slate-300 text-xs">
                 <FileCode className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="font-bold">{activeFile}</span>
                 {activeFile.endsWith('.tex') && (
-                  <span className="text-slate-500 text-[10px] hidden sm:inline">
+                  <span className="text-slate-400 text-[11px] hidden sm:inline">
                     ({fileLines.length} lines • ~7,480 words)
                   </span>
                 )}
@@ -1107,18 +1107,18 @@ export const ThesisView: React.FC = () => {
                 {activeFile.endsWith('.tex') || activeFile.endsWith('.bib') || activeFile.endsWith('.txt') ? (
                   <>
                     <div className="relative hidden sm:block">
-                      <Search className="w-3 h-3 absolute left-2 top-2 text-slate-500" />
+                      <Search className="w-3 h-3 absolute left-2 top-2 text-slate-400" />
                       <input
                         type="text"
                         placeholder="Find in code..."
                         value={codeSearchQuery}
                         onChange={(e) => setCodeSearchQuery(e.target.value)}
-                        className="pl-7 pr-2 py-0.5 bg-slate-950 border border-slate-800 rounded text-[11px] text-slate-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500 w-28 lg:w-36 font-mono"
+                        className="pl-7 pr-2 py-0.5 bg-slate-950 border border-slate-800 rounded text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500 w-28 lg:w-36 font-mono"
                       />
                     </div>
                     <button
                       onClick={handleCopyCurrentFile}
-                      className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[11px] font-mono flex items-center gap-1 border border-slate-700"
+                      className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-mono flex items-center gap-1 border border-slate-700"
                     >
                       <Copy className="w-3 h-3" />
                       <span>Copy</span>
@@ -1144,7 +1144,7 @@ export const ThesisView: React.FC = () => {
                   <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
                     <h3 className="text-sm font-bold text-white">{selectedFigure.title}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed">{selectedFigure.caption}</p>
-                    <div className="flex flex-wrap gap-2 pt-2 text-[11px] font-mono text-slate-400">
+                    <div className="flex flex-wrap gap-2 pt-2 text-xs font-mono text-slate-400">
                       <span className="px-2 py-0.5 bg-slate-950 rounded border border-slate-800">
                         {selectedFigure.dimensions}
                       </span>
@@ -1168,13 +1168,13 @@ export const ThesisView: React.FC = () => {
                           setCopiedSnippet(true);
                           setTimeout(() => setCopiedSnippet(false), 2000);
                         }}
-                        className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-[11px] font-mono flex items-center gap-1"
+                        className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-xs font-mono flex items-center gap-1"
                       >
                         {copiedSnippet ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                         <span>{copiedSnippet ? 'Copied!' : 'Copy TeX'}</span>
                       </button>
                     </div>
-                    <pre className="p-2.5 bg-slate-950 rounded-lg text-[11px] font-mono text-emerald-300 overflow-x-auto border border-slate-800">
+                    <pre className="p-2.5 bg-slate-950 rounded-lg text-xs font-mono text-emerald-300 overflow-x-auto border border-slate-800">
 {`\begin{figure}[t]
   \centering
   \includegraphics[width=0.48\textwidth]{figures/${selectedFigure.name}}
@@ -1188,7 +1188,7 @@ export const ThesisView: React.FC = () => {
                 /* LaTeX / BibTeX / Readme Source Code with Line Numbers */
                 <div className="flex min-w-full">
                   {/* Line Numbers Gutter */}
-                  <div className="select-none pr-3 text-right text-slate-600 font-mono text-[11px] shrink-0 border-r border-slate-800/60 mr-3">
+                  <div className="select-none pr-3 text-right text-slate-600 font-mono text-xs shrink-0 border-r border-slate-800/60 mr-3">
                     {fileLines.map((_, index) => (
                       <div key={index} className="leading-5">
                         {index + 1}
@@ -1197,7 +1197,7 @@ export const ThesisView: React.FC = () => {
                   </div>
 
                   {/* Code Text Content */}
-                  <pre className="flex-1 overflow-x-auto font-mono text-[11px] leading-5 text-slate-200">
+                  <pre className="flex-1 overflow-x-auto font-mono text-xs leading-5 text-slate-200">
                     {fileLines.map((line, index) => {
                       const isComment = line.trim().startsWith('%');
                       const isCommand = line.trim().startsWith('\\');
@@ -1211,7 +1211,7 @@ export const ThesisView: React.FC = () => {
                           key={index}
                           className={`${
                             isHighlighted ? 'bg-amber-500/20 text-amber-200 font-bold' : ''
-                          } ${isComment ? 'text-slate-500 italic' : isCommand ? 'text-sky-300' : isEquation ? 'text-emerald-200' : ''}`}
+                          } ${isComment ? 'text-slate-400 italic' : isCommand ? 'text-sky-300' : isEquation ? 'text-emerald-200' : ''}`}
                         >
                           {line || ' '}
                         </div>
@@ -1236,13 +1236,13 @@ export const ThesisView: React.FC = () => {
             <div className="h-9 bg-slate-900/80 border-b border-slate-800 px-3 flex items-center justify-between shrink-0 select-none text-xs text-slate-400 no-print">
               <div className="flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="font-semibold text-slate-200 text-[11px]">
+                <span className="font-semibold text-slate-200 text-xs">
                   Rendered Publication Manuscript
                 </span>
-                <span className="px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded text-[10px] font-mono">
+                <span className="px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded text-[11px] font-mono">
                   12 Pages
                 </span>
-                <span className="hidden sm:inline px-1.5 py-0.5 bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 rounded text-[10px] font-mono">
+                <span className="hidden sm:inline px-1.5 py-0.5 bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 rounded text-[11px] font-mono">
                   IEEEtran Template
                 </span>
               </div>
@@ -1252,24 +1252,24 @@ export const ThesisView: React.FC = () => {
                 <button
                   onClick={() => setZoomLevel((z) => Math.max(75, z - 10))}
                   className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors"
-                  title="Zoom Out"
+                  title="Zoom Out" aria-label="Zoom Out"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
-                <span className="text-[11px] font-mono text-slate-300 min-w-[36px] text-center">
+                <span className="text-xs font-mono text-slate-300 min-w-[36px] text-center">
                   {zoomLevel}%
                 </span>
                 <button
                   onClick={() => setZoomLevel((z) => Math.min(150, z + 10))}
                   className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors"
-                  title="Zoom In"
+                  title="Zoom In" aria-label="Zoom In"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => setZoomLevel(100)}
                   className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors"
-                  title="Reset Zoom"
+                  title="Reset Zoom" aria-label="Reset Zoom"
                 >
                   <RotateCcw className="w-3 h-3" />
                 </button>
@@ -1290,7 +1290,7 @@ export const ThesisView: React.FC = () => {
                   className="mx-auto w-full max-w-4xl bg-white text-neutral-900 border border-neutral-300 shadow-2xl p-8 sm:p-14 space-y-7 font-serif leading-relaxed select-text min-h-screen"
                 >
                 <header className="border-b-2 border-black pb-4 text-center space-y-2.5 font-serif">
-                  <div className="text-[11px] uppercase tracking-widest text-neutral-600 font-sans border-b border-neutral-300 pb-2">
+                  <div className="text-xs uppercase tracking-widest text-neutral-600 font-sans border-b border-neutral-300 pb-2">
                     IEEE Transactions on AgriFood Electronics and Automation, Vol. 14, No. 2, June 2026
                   </div>
 
@@ -1306,7 +1306,7 @@ export const ThesisView: React.FC = () => {
                     Department of Farm Power and Machinery, Bangladesh Agricultural University (BAU), Mymensingh-2202, Bangladesh; in collaboration with Bangladesh Institute of Nuclear Agriculture (BINA), Mymensingh, Bangladesh.
                   </div>
 
-                  <div className="text-[11px] text-neutral-500 font-sans pt-1">
+                  <div className="text-xs text-neutral-500 font-sans pt-1">
                     Manuscript received January 15, 2026; revised May 28, 2026; accepted June 12, 2026. Field Experimental Trial: January 10 – June 16, 2024 (158 Days After Transplanting, DAT) at BAU/BINA Research Farm, Mymensingh (24.75°N, 90.42°E).
                   </div>
                 </header>
@@ -1406,7 +1406,7 @@ export const ThesisView: React.FC = () => {
                       The Central Gateway is mounted at the field boundary adjacent to the dedicated 3.7 kW (5.0 HP) electric submersible tubewell pump. An industrial ESP32-WROOM-32 microcontroller coordinates network telemetry, edge consensus logic, and contactor actuation. Mains power is stepped down via a Mean Well HDR-15-5 DIN-rail switching power supply (85–264V AC input to 5.0V DC, 2.4A regulated output, 4 kV isolation) protected by an input 1.0A ceramic fuse and an EPCOS 14D471K Metal Oxide Varistor (MOV) for 470V transient surge suppression against lightning-induced irrigation grid spikes. To eliminate microcontroller reboot and volatile state loss during frequent rural grid load-shedding events, the 5.0V system rail is buffered by an uninterruptible lithium battery backup unit (UPS), providing seamless continuous power to the gateway logic.
                     </p>
                     <p className="text-justify">
-                      Precision chronometry is maintained by the ESP32 internal hardware real-time clock (RTC). Because the gateway maintains active internet connectivity, the internal RTC is periodically disciplined over the internet via Simple Network Time Protocol (SNTP) from tier-1 time servers (<code className="text-[11px] bg-neutral-100 px-1 py-0.5 rounded font-mono text-neutral-800">pool.ntp.org</code>) at regular daily intervals. This network time synchronization constrains timing jitter to sub-millisecond precision, completely eliminating thermal clock drift and preserving the Days After Transplanting (DAT) phenological calendar and 60-minute anti-cycling dwell timers without requiring an auxiliary external hardware RTC module. Real-time field telemetry is rendered locally on a 1.3-inch SH1106 OLED display (128 × 64 pixels).
+                      Precision chronometry is maintained by the ESP32 internal hardware real-time clock (RTC). Because the gateway maintains active internet connectivity, the internal RTC is periodically disciplined over the internet via Simple Network Time Protocol (SNTP) from tier-1 time servers (<code className="text-xs bg-neutral-100 px-1 py-0.5 rounded font-mono text-neutral-800">pool.ntp.org</code>) at regular daily intervals. This network time synchronization constrains timing jitter to sub-millisecond precision, completely eliminating thermal clock drift and preserving the Days After Transplanting (DAT) phenological calendar and 60-minute anti-cycling dwell timers without requiring an auxiliary external hardware RTC module. Real-time field telemetry is rendered locally on a 1.3-inch SH1106 OLED display (128 × 64 pixels).
                     </p>
                     <p className="text-justify">
                       To eliminate hazardous high-voltage back-propagation and ground-loop noise into the digital logic, the pumping command from ESP32 GPIO 23 drives the infrared LED of an Everlight PC817 optocoupler through a 330 Ω current-limiting resistor, establishing a 5,000 V_rms galvanic dielectric barrier (Figure 2). The optocoupler phototransistor drives an NPN switching transistor (2N2222A) that energizes an Omron G5LE-1 12V DC auxiliary pilot relay clamped by a 1N4007 flyback diode. The pilot relay contacts switch the 230V AC coil of an industrial three-phase magnetic contactor (Schneider Electric LC1D18, 415V AC, 25A inductive rating). To suppress inductive back-EMF kickback voltage upon coil de-energization (<MathView math="V = -L \cdot di/dt > 1500\text{ V}" /> for <MathView math="L_{\text{coil}} \approx 18.5\text{ H}" />) and prevent EMI micro-controller brownouts, a bidirectional RC snubber network (<MathView math="R_s = 100\text{ }\Omega\text{ (2W metal oxide)}, C_s = 0.1\text{ }\mu\text{F (630V metallized polypropylene)}" />) is clamped directly across the contactor coil, constraining voltage slew rate to <MathView math="dv/dt < 50\text{ V/}\mu\text{s}" />. Digital control circuits and 415V motor switchgear are housed in separate IP66 polycarbonate enclosures separated by 1.5 m of shielded cabling. Downstream motor overload protection is enforced by a Schneider Electric LRD21 bimetallic thermal relay set to 7.5A. To accommodate rural grid line voltage sags (415V to 340V) and seasonal tubewell aquifer drawdown that fluctuate pump delivery, the gateway executes a closed-loop post-irrigation verification routine in State S₅: after the 60-minute hydraulic leveling dwell, if the consolidated field water level falls short of target by ≥0.5 cm, the controller evaluates effective pump discharge <MathView math="\hat{Q}_{\text{eff}} = A \cdot (WL_{\text{post}} - WL_{\text{pre}}) / t_{\text{run}}" /> and autonomously issues an adaptive top-up pulse.
@@ -1903,7 +1903,7 @@ export const ThesisView: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
-                <div className="text-[11px] font-serif text-neutral-600 text-left">
+                <div className="text-xs font-serif text-neutral-600 text-left">
                   Note: Values represent mean ± SEM (n = 10). NS = not statistically significant at p &gt; 0.05. *** = statistically significant at p &lt; 0.001.
                 </div>
               </div>
