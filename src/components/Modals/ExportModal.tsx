@@ -632,7 +632,7 @@ export const ExportModal: React.FC = () => {
               </div>
               <div>
                 <h4 className="text-sm font-semibold text-white">Copy Comparison Table</h4>
-                <p className="text-xs text-slate-400">Formatted Markdown table ready to paste into research papers or thesis</p>
+                <p className="text-xs text-slate-400">Formatted Markdown table ready to paste into reports</p>
               </div>
             </div>
             <button

@@ -9,9 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b",
-    "thesis:data": "tsx scripts/export_simulation_data.ts",
-    "thesis": "npm run thesis:data && cd thesis && python3 render_equations.py && python3 generate_figures.py && python3 build_thesis_manuscript.py"
+    "typecheck": "tsc -b"
   },
   "dependencies": {
     "file-saver": "^2.0.5",
