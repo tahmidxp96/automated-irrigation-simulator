@@ -90,3 +90,10 @@ describe('getMymensinghWeatherSlice', () => {
     for (let i = 1; i < slice.length; i++) expect(slice[i].date > slice[i - 1].date).toBe(true);
   });
 });
+
+describe('pump watchdog', () => {
+  it('never runs the pump longer than maxPumpRuntimeMin', () => {
+    const r = runFullSimulation({ config: BRRI_DEFAULT_CONFIG });
+    for (const e of r.awdEvents) expect(e.runtimeMinutes).toBeLessThanOrEqual(BRRI_DEFAULT_CONFIG.safety.maxPumpRuntimeMin);
+  });
+});
