@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sun, Battery, Cpu, Radio, ShieldCheck, Zap } from 'lucide-react';
+import { Sun, Cpu, Radio } from 'lucide-react';
 
 export const SubstationSchematic: React.FC = () => {
   return (

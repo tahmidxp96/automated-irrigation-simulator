@@ -50,13 +50,11 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
     ambientTempC = 25,
     sensorModel,
     solarRadiationMj = 15,
-    canopyHeightCm = 30,
     sensorId,
     samplesCount = 5,
     pdrTargetPct = 95,
     forceMalfunction,
     rng = new SeededRandom(19960515),
-    isTubeSensor,
   } = params;
 
   // All 4 sub-stations are perforated AWD field-water tubes (IRRI/BRRI standard 100 mm PVC sunk 20 cm into root zone)
@@ -147,7 +145,6 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
   const rssiDbm = Math.round(baseRssi + rng.nextGaussian(0, 2.5));
 
   const measuredLevel = Number(filteredWaterLevel.toFixed(1));
-  const standingWaterCm = Math.max(0.0, measuredLevel);
   const perchedWaterCm = measuredLevel;
 
   return {

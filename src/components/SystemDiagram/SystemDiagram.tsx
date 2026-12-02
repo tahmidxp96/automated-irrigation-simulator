@@ -11,9 +11,6 @@ import {
   RotateCw,
   Terminal,
   AlertTriangle,
-  Layers,
-  Zap,
-  GitBranch,
 } from 'lucide-react';
 import {
   SubstationSchematic,

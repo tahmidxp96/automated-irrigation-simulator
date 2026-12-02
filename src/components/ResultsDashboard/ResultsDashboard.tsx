@@ -390,7 +390,7 @@ export const ResultsDashboard: React.FC = () => {
           </table>
         </div>
         <p className="text-[11px] text-slate-400 italic pt-1">
-          * Conventional Flooding baseline represents the empirical whole-season benchmark for BRRI dhan29 documented in field trials by Bangladesh Agricultural University (BAU) Mymensingh & BRRI IWM Division (1,162 mm total water, 980 mm irrigation applied, 22 flooding cycles at 3–7 cm continuous submergence).
+          * Conventional flooding is simulated on the same weather, soil and pump as the AWD plot: the field is re-flooded to 6 cm whenever standing water falls to 2 cm. All values on this page are model outputs, not field measurements.
         </p>
       </div>
 
