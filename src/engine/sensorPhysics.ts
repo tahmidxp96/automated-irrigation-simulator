@@ -1,6 +1,22 @@
 import { SensorId, SensorModel, SensorPulseSample, SensorReading } from '../types';
-import * as ss from 'simple-statistics';
+import * as ss from './stats';
 import { SeededRandom } from './fieldRealism';
+
+/** Usable ultrasonic range inside the stilling tube (cm from transducer face). */
+export const SENSOR_MIN_RANGE_CM = 15.0;
+export const SENSOR_MAX_RANGE_CM = 55.0;
+
+/** Per-model acoustic jitter (1-sigma, cm) inside the shielded PVC tube. */
+const SENSOR_MODEL_JITTER_CM: Record<SensorModel, number> = {
+  'HC-SR04': 0.08,
+  'JSN-SR04T': 0.12,
+  'MaxBotix MB7389': 0.04,
+};
+
+/** Speed of sound in air (m/s) at temperature T (deg C). */
+export function speedOfSound(tempC: number): number {
+  return 331.3 * Math.sqrt(1 + tempC / 273.15);
+}
 
 export interface GeneratePulseParams {
   trueWaterLevelCm: number;
@@ -31,14 +47,14 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
   const {
     trueWaterLevelCm,
     mountHeightCm,
+    ambientTempC = 25,
+    sensorModel,
     solarRadiationMj = 15,
-    canopyHeightCm = 30,
     sensorId,
     samplesCount = 5,
     pdrTargetPct = 95,
     forceMalfunction,
     rng = new SeededRandom(19960515),
-    isTubeSensor,
   } = params;
 
   // All 4 sub-stations are perforated AWD field-water tubes (IRRI/BRRI standard 100 mm PVC sunk 20 cm into root zone)
@@ -51,7 +67,10 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
 
   // Environmental acoustic noise factors:
   // Inside the rigid 100 mm PVC tube, wind ripples and plant canopy leaves are 100% physically shielded!
-  const rippleStdDev = 0.05; // Shielded acoustic path inside PVC pipe (minimal meniscus ripple)
+  const rippleStdDev = SENSOR_MODEL_JITTER_CM[sensorModel] ?? 0.08;
+  // Raw firmware distance assumes 20 deg C sound speed; the central station applies temperature
+  // compensation d_comp = d_raw * c(T) / c(20).
+  const tempScale = speedOfSound(20) / speedOfSound(ambientTempC);
 
   // Tube sensor is completely immune to foliage intrusion
   const outlierChance = forceMalfunction ? 0.85 : 0.005;
@@ -77,18 +96,18 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
       }
     }
 
-    // Microcontroller firmware quantization: 0.1 cm (1 mm) resolution
-    distance = Math.round(distance * 10) / 10;
+    // Uncompensated raw reading (time of flight converted with the 20 deg C sound speed)
+    const rawUncompensated = Math.round(distance * tempScale * 10) / 10;
+    // Microcontroller firmware quantization: 0.1 cm (1 mm) resolution, after compensation
+    distance = Math.round((rawUncompensated / tempScale) * 10) / 10;
 
-    // Physical sensor measurement limits (15.0 cm to 55.0 cm corresponds to +10 cm down to -25 cm)
-    const minRange = 15.0;
-    const maxRange = 55.0;
-    const isValid = distance >= minRange && distance <= maxRange;
+    // Physical sensor measurement limits (15 cm to 55 cm from the transducer)
+    const isValid = distance >= SENSOR_MIN_RANGE_CM && distance <= SENSOR_MAX_RANGE_CM;
     const pulseWaterLevel = Math.round((mountHeightCm - distance) * 10) / 10;
 
     pulses.push({
       pulseIndex: i + 1,
-      rawDistanceCm: Number(distance.toFixed(1)),
+      rawDistanceCm: Number(rawUncompensated.toFixed(1)),
       tempCompensatedDistanceCm: Number(distance.toFixed(1)),
       isValid,
       waterLevelCm: Number(pulseWaterLevel.toFixed(1)),
@@ -101,11 +120,11 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
   let filteredWaterLevel: number;
 
   if (validPulses.length > 0) {
-    const sortedDistances = validPulses.map((p) => p.rawDistanceCm).sort((a, b) => a - b);
+    const sortedDistances = validPulses.map((p) => p.tempCompensatedDistanceCm).sort((a, b) => a - b);
     representativeDistance = ss.median(sortedDistances);
     filteredWaterLevel = mountHeightCm - representativeDistance;
   } else {
-    const sortedAll = pulses.map((p) => p.rawDistanceCm).sort((a, b) => a - b);
+    const sortedAll = pulses.map((p) => p.tempCompensatedDistanceCm).sort((a, b) => a - b);
     representativeDistance = ss.median(sortedAll);
     filteredWaterLevel = mountHeightCm - representativeDistance;
   }
@@ -126,7 +145,6 @@ export function simulateSensorMeasurement(params: GeneratePulseParams): SensorRe
   const rssiDbm = Math.round(baseRssi + rng.nextGaussian(0, 2.5));
 
   const measuredLevel = Number(filteredWaterLevel.toFixed(1));
-  const standingWaterCm = Math.max(0.0, measuredLevel);
   const perchedWaterCm = measuredLevel;
 
   return {

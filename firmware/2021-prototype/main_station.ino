@@ -1,6 +1,6 @@
 #define BLYNK_TEMPLATE_ID "TMPL6maHKGAfc"
 #define BLYNK_TEMPLATE_NAME "ota test"
-#define BLYNK_AUTH_TOKEN "YOUR_BLYNK_AUTH_TOKEN"
+#define BLYNK_AUTH_TOKEN "YOUR_BLYNK_AUTH_TOKEN"  // redacted: set your own token
 
 #define BLYNK_FIRMWARE_VERSION            "1.9.4"
 
@@ -51,7 +51,7 @@ SH1106Wire display(0x3c, SDA_PIN, SCL_PIN);
 #define BLYNK_PRINT Serial
 
 // Enter Google Script Deployment ID:
-const char *GScriptId = "YOUR_APPS_SCRIPT_ID";
+const char *GScriptId = "YOUR_APPS_SCRIPT_ID";  // redacted
 
 // Enter command (insert_row or append_row) and your Google Sheets sheet name (default is Sheet1):
 String payload_base =  "{\"command\": \"insert_row\", \"sheet_name\": \"Sheet1\", \"values\": ";
@@ -92,8 +92,8 @@ BlynkTimer timer;
 BlynkTimer timer2;
 BlynkTimer timer3;
 
-const char* ssid = "YOUR_WIFI_SSID"; // Name of the Wi-Fi box
-const char* password = "YOUR_WIFI_PASSWORD"; // MDP of the Wi-Fi box
+const char* ssid = "YOUR_WIFI_SSID";  // redacted // Name of the Wi-Fi box
+const char* password = "YOUR_WIFI_PASSWORD";  // redacted // MDP of the Wi-Fi box
 
 const char* ntpServer = "pool.ntp.org";
 const long  gmtOffset_sec = 3600 * 6;

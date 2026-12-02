@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { X, Sparkles, CheckCircle, AlertTriangle, ArrowRight } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { OutlierMethod } from '../../types';
-import * as ss from 'simple-statistics';
+import * as ss from '../../engine/stats';
 
 export const TutorialModal: React.FC = () => {
-  const { isTutorialModalOpen, toggleModal } = useSimulatorStore();
+  const { isTutorialModalOpen, toggleModal } = useSimulatorStore(
+    useShallow((s) => ({ isTutorialModalOpen: s.isTutorialModalOpen, toggleModal: s.toggleModal }))
+  );
 
   const [selectedMethod, setSelectedMethod] = useState<OutlierMethod>('Median Filter');
   const [s1, setS1] = useState<number>(-13.8);
@@ -150,7 +153,7 @@ export const TutorialModal: React.FC = () => {
               <p className="text-xs text-slate-400">Experiment live with raw sensor values to see how each filter works</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('tutorial', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >

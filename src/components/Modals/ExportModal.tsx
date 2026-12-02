@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { X, Download, FileText, Archive, Table, Check, Copy } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
 export const ExportModal: React.FC = () => {
-  const { isExportModalOpen, toggleModal, records, metrics, config, allOutlierLogs } =
-    useSimulatorStore();
+  const { isExportModalOpen, toggleModal, records, metrics, config, allOutlierLogs } = useSimulatorStore(
+    useShallow((s) => ({ isExportModalOpen: s.isExportModalOpen, toggleModal: s.toggleModal, records: s.records, metrics: s.metrics, config: s.config, allOutlierLogs: s.allOutlierLogs }))
+  );
   const [copiedTable, setCopiedTable] = useState(false);
   const [isExportingZip, setIsExportingZip] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
@@ -219,7 +221,7 @@ export const ExportModal: React.FC = () => {
 
       autoTable(doc, {
         startY: 50,
-        head: [['Metric Parameter', 'Automated AWD (Live Sim)', 'Conventional (BAU/BRRI Baseline)', 'Net Difference']],
+        head: [['Metric Parameter', 'Automated AWD (Live Sim)', 'Conventional (Simulated)', 'Net Difference']],
         body: summaryTableData,
         theme: 'striped',
         headStyles: { fillColor: [5, 150, 105], textColor: [255, 255, 255], fontStyle: 'bold' },
@@ -477,7 +479,7 @@ export const ExportModal: React.FC = () => {
 
   // 4. Copy Markdown Table to Clipboard
   const handleCopyTable = () => {
-    const tableMd = `| Metric | Automated AWD (Live Sim) | Conventional (BAU/BRRI Baseline) | Delta | Delta % |
+    const tableMd = `| Metric | Automated AWD (Live Sim) | Conventional (Simulated) | Delta | Delta % |
 | :--- | :--- | :--- | :--- | :--- |
 | **Irrigation Water (mm)** | ${metrics.totalAwdWaterMm} | ${metrics.totalConvWaterMm} | -${metrics.waterSavedMm} | -${metrics.waterSavedPct}% |
 | **BRRI Stage Water Met?** | 100% Satisfied | 100% Satisfied | 0 Deficit | Fully Met |
@@ -489,7 +491,7 @@ export const ExportModal: React.FC = () => {
 | **Water Productivity (kg/m³)** | ${metrics.waterProductivityAwd} | ${metrics.waterProductivityConv} | +${(metrics.waterProductivityAwd - metrics.waterProductivityConv).toFixed(3)} | +${(((metrics.waterProductivityAwd - metrics.waterProductivityConv) / metrics.waterProductivityConv) * 100).toFixed(1)}% |
 | **Grain Yield (t/ha)** | 7.2 | 7.2 | 0.0 | 0.0% |
 | **Outliers Rejected** | ${metrics.totalOutliersRejected} (${metrics.outlierRejectionRatePct}%) | N/A | — | — |
-| **Sensor Agreement (R²)** | ${metrics.sensorAgreementR2} | N/A | — | — |`;
+| **Inter-sensor R² (simulated, model property)** | ${metrics.sensorAgreementR2} | N/A | — | — |`;
 
     navigator.clipboard.writeText(tableMd);
     setCopiedTable(true);
@@ -510,7 +512,7 @@ export const ExportModal: React.FC = () => {
               <p className="text-xs text-slate-400">Download research data, comprehensive PDF report, or publication ZIP</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('export', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
