@@ -1,5 +1,5 @@
 import React from 'react';
-import { GitCommit, CheckCircle2, AlertTriangle, ShieldCheck, Play } from 'lucide-react';
+import { GitCommit, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export const DecisionGateFlowchart: React.FC = () => {
   return (

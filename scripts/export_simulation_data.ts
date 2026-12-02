@@ -64,3 +64,18 @@ const out = {
 const target = path.resolve(process.cwd(), 'thesis/simulation_data.json');
 fs.writeFileSync(target, JSON.stringify(out, null, 1));
 console.log(`Wrote ${target}: ${result.awdEvents.length} AWD events, ${result.metrics.waterSavedPct}% saved`);
+
+// Small summary the in-app paper imports, so its sensitivity statements stay in sync.
+const range = (dad: boolean) => {
+  const v = sensitivity.filter((r) => r.dadTriggerEnabled === dad).map((r) => r.waterSavedPct as number);
+  return { minPct: Math.min(...v), maxPct: Math.max(...v), runs: v.length };
+};
+const summary = {
+  plantingDates: PLANTING_DATES,
+  percolationMmDay: PERCOLATION_MM_DAY,
+  dadOn: range(true),
+  dadOff: range(false),
+};
+const summaryTarget = path.resolve(process.cwd(), 'src/data/sensitivitySummary.json');
+fs.writeFileSync(summaryTarget, JSON.stringify(summary, null, 2) + '\n');
+console.log(`Wrote ${summaryTarget}`);
