@@ -1062,7 +1062,7 @@ void loop() {
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   Physical Field Codebase Study & Drop-In Upgrades
-                  <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">
+                  <span className="text-[11px] font-mono bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">
                     100% Pin & Cloud Compatible
                   </span>
                 </h3>
@@ -1161,7 +1161,7 @@ void loop() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse font-sans">
                     <thead>
-                      <tr className="border-b border-slate-800 text-slate-400 font-mono text-[11px] uppercase bg-slate-950/60">
+                      <tr className="border-b border-slate-800 text-slate-400 font-mono text-xs uppercase bg-slate-950/60">
                         <th className="py-2.5 px-3">System Feature</th>
                         <th className="py-2.5 px-3 text-rose-300">Your Original Physical Code</th>
                         <th className="py-2.5 px-3 text-emerald-300">Upgraded (+Better) Code</th>
@@ -1224,7 +1224,7 @@ void loop() {
               <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3 rounded-xl">
                 <div>
                   <h4 className="text-xs font-bold text-white">ESP8266_Substation_Upgraded.ino</h4>
-                  <p className="text-[11px] text-slate-400">Drop-in replacement for your physical sub-stations. Uses your exact pins (GPIO 12/14) and MAC.</p>
+                  <p className="text-xs text-slate-400">Drop-in replacement for your physical sub-stations. Uses your exact pins (GPIO 12/14) and MAC.</p>
                 </div>
                 <button
                   onClick={() => handleCopy(esp8266SubstationCode, 'ESP8266_Substation_Upgraded.ino')}
@@ -1248,7 +1248,7 @@ void loop() {
               <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3 rounded-xl">
                 <div>
                   <h4 className="text-xs font-bold text-white">ESP8266_MainStation_Upgraded.ino</h4>
-                  <p className="text-[11px] text-slate-400">Drop-in replacement for your central controller. Preserves Blynk, Google Sheets, SH1106 OLED, and D7 relay.</p>
+                  <p className="text-xs text-slate-400">Drop-in replacement for your central controller. Preserves Blynk, Google Sheets, SH1106 OLED, and D7 relay.</p>
                 </div>
                 <button
                   onClick={() => handleCopy(esp8266MainStationCode, 'ESP8266_MainStation_Upgraded.ino')}
@@ -1283,7 +1283,7 @@ void loop() {
               <div className="bg-slate-950 p-2.5 rounded-lg font-mono text-xs text-emerald-400 border border-slate-800">
                 WL_standing = max(0.0, H_mount - D_echo)
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">
+              <p className="text-xs text-slate-400 mt-2">
                 If echo distance exceeds mount height (${config.sensorNetwork.mountHeightCm} cm), standing water is 0.0 cm and water has dropped into the perforated sub-surface root zone.
               </p>
             </div>
@@ -1299,7 +1299,7 @@ void loop() {
               <div className="bg-slate-950 p-2.5 rounded-lg font-mono text-xs text-amber-300 border border-slate-800">
                 WL = H_probe - d_sensor (H_probe = 35.0 cm)
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">
+              <p className="text-xs text-slate-400 mt-2">
                 Linear distance is acquired directly from the sensor without requiring external conversion or thermal lookup tables.
               </p>
             </div>
@@ -1315,7 +1315,7 @@ void loop() {
               <div className="bg-slate-950 p-2.5 rounded-lg font-mono text-xs text-sky-300 border border-slate-800">
                 Valid_Nodes &gt;= ${config.outlier.minValidSensors} (Min Required)
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">
+              <p className="text-xs text-slate-400 mt-2">
                 If valid nodes fall below ${config.outlier.minValidSensors}, system aborts pumping, holds relay OFF, and enters <code>STATE_FAULT</code>.
               </p>
             </div>
@@ -1340,7 +1340,7 @@ void loop() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400 font-mono text-[11px] uppercase bg-slate-950/60">
+                  <tr className="border-b border-slate-800 text-slate-400 font-mono text-xs uppercase bg-slate-950/60">
                     <th className="py-2.5 px-3">Stage Name</th>
                     <th className="py-2.5 px-3">DAT Window</th>
                     <th className="py-2.5 px-3">Irrigation Trigger (PUMP ON)</th>
@@ -1379,14 +1379,14 @@ void loop() {
                           {st.triggerCm !== null ? (
                             <span className="text-rose-400 font-bold">WL ≤ {st.triggerCm.toFixed(1)} cm</span>
                           ) : (
-                            <span className="text-slate-500">PUMP LOCKED OFF</span>
+                            <span className="text-slate-400">PUMP LOCKED OFF</span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 font-mono">
                           {st.triggerCm !== null ? (
                             <span className="text-sky-400 font-bold">Refill to +{st.targetMaxCm.toFixed(1)} cm</span>
                           ) : (
-                            <span className="text-slate-500">Terminal Drain</span>
+                            <span className="text-slate-400">Terminal Drain</span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 text-slate-400">
@@ -1397,7 +1397,7 @@ void loop() {
                           {st.id === 'grain' && '1-2 days post disappearance (mild intermittent)'}
                           {st.id === 'ripening' && 'Full field drainage for harvest mechanical trafficability'}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-slate-300">
+                        <td className="py-2.5 px-3 font-mono text-xs text-slate-300">
                           {st.triggerCm !== null ? (
                             <code>if (wl &lt;= {st.triggerCm.toFixed(1)}f) startPump();</code>
                           ) : (
@@ -1427,44 +1427,44 @@ void loop() {
               <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
                 <div className="text-emerald-400 font-bold mb-1 flex items-center justify-between">
                   <span>1. STATE_IDLE</span>
-                  <span className="text-[10px] bg-emerald-950/80 px-1.5 py-0.5 rounded text-emerald-300">Default</span>
+                  <span className="text-[11px] bg-emerald-950/80 px-1.5 py-0.5 rounded text-emerald-300">Default</span>
                 </div>
-                <p className="text-[11px] text-slate-400 font-sans leading-tight">
+                <p className="text-xs text-slate-400 font-sans leading-tight">
                   Listening to incoming ESP-NOW packets from S1–S4 distributed AWD tubes. Checking anti-cycling delay ({config.safety.antiCyclingMin} min).
                 </p>
-                <div className="mt-2 text-[10px] text-slate-500">Trigger: WL ≤ Trigger_Threshold</div>
+                <div className="mt-2 text-[11px] text-slate-400">Trigger: WL ≤ Trigger_Threshold</div>
               </div>
 
               <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
                 <div className="text-blue-400 font-bold mb-1">2. PRE_CHECKS</div>
-                <p className="text-[11px] text-slate-400 font-sans leading-tight">
+                <p className="text-xs text-slate-400 font-sans leading-tight">
                   Verifies contactor line voltage, well dry-run sensor, and validates min ${config.outlier.minValidSensors} active nodes.
                 </p>
-                <div className="mt-2 text-[10px] text-slate-500">Duration: 3–5 seconds</div>
+                <div className="mt-2 text-[11px] text-slate-400">Duration: 3–5 seconds</div>
               </div>
 
               <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
                 <div className="text-sky-400 font-bold mb-1">3. STATE_ACTUATION</div>
-                <p className="text-[11px] text-slate-400 font-sans leading-tight">
+                <p className="text-xs text-slate-400 font-sans leading-tight">
                   Relay energized. Pump running at ${config.pump.flowRate} m³/h. Watchdog timer active (max ${config.safety.maxPumpRuntimeMin} min).
                 </p>
-                <div className="mt-2 text-[10px] text-slate-500">Exit: WL ≥ Target Ponding</div>
+                <div className="mt-2 text-[11px] text-slate-400">Exit: WL ≥ Target Ponding</div>
               </div>
 
               <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
                 <div className="text-indigo-400 font-bold mb-1">4. SETTLEMENT</div>
-                <p className="text-[11px] text-slate-400 font-sans leading-tight">
+                <p className="text-xs text-slate-400 font-sans leading-tight">
                   Pump turned OFF. 30-minute dwell timer allows pumped water to level evenly across all four plot quadrants.
                 </p>
-                <div className="mt-2 text-[10px] text-slate-500">Duration: 30 minutes</div>
+                <div className="mt-2 text-[11px] text-slate-400">Duration: 30 minutes</div>
               </div>
 
               <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
                 <div className="text-rose-400 font-bold mb-1">5. STATE_FAULT</div>
-                <p className="text-[11px] text-slate-400 font-sans leading-tight">
+                <p className="text-xs text-slate-400 font-sans leading-tight">
                   Relay locked OFF. Buzzer pin active. Triggered on dry-run, packet timeout (&lt;2 nodes), or continuous run overflow.
                 </p>
-                <div className="mt-2 text-[10px] text-slate-500">Exit: Manual / Auto Recovery</div>
+                <div className="mt-2 text-[11px] text-slate-400">Exit: Manual / Auto Recovery</div>
               </div>
             </div>
           </div>
@@ -1514,7 +1514,7 @@ void loop() {
                     <span className="text-xs font-bold text-white block">
                       Condition 1: Growth Stage Active for Irrigation (DAT ≤ 140)
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Current DAT: {currentDat} ({currentStage.stageName}) → {isTerminalRipening ? 'TERMINAL RIPENING DRAIN' : 'AWD ACTIVE'}
                     </span>
                   </div>
@@ -1539,7 +1539,7 @@ void loop() {
                     <span className="text-xs font-bold text-white block">
                       Condition 2: Valid Sub-Station Quorum (Valid Nodes ≥ ${config.outlier.minValidSensors})
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Active: {currentRecord.validSensorsCount} / 4 nodes | Method: ${config.outlier.method}
                     </span>
                   </div>
@@ -1564,7 +1564,7 @@ void loop() {
                     <span className="text-xs font-bold text-white block">
                       Condition 3: Water Level Below Stage Trigger Threshold (WL ≤ {currentStage.triggerCm !== null ? `${currentStage.triggerCm.toFixed(1)} cm` : 'N/A'})
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Current Perched Level: {currentRecord.perchedWaterLevelCm.toFixed(1)} cm (Standing: {currentRecord.standingWaterLevelCm.toFixed(1)} cm)
                     </span>
                   </div>
@@ -1585,7 +1585,7 @@ void loop() {
                     <span className="text-xs font-bold text-white block">
                       Condition 4: Anti-Cycling Cooldown Clear (≥ ${config.safety.antiCyclingMin} minutes)
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Prevents short-cycling deep tubewell motor contactors
                     </span>
                   </div>
@@ -1604,7 +1604,7 @@ void loop() {
                     <span className="text-xs font-bold text-white block">
                       Condition 5: Dry-Run Protection & Well Head Integrity
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Inlet pressure switch / current sensing: Normal current draw
                     </span>
                   </div>
@@ -1619,7 +1619,7 @@ void loop() {
                   <span className="text-xs font-bold text-emerald-300 block">
                     Composite Decision: {currentRecord.fsmMessage}
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     Next Transmission Check in: ${config.sensorNetwork.transmissionIntervalMin} minutes
                   </span>
                 </div>
@@ -1709,7 +1709,7 @@ void loop() {
                   ? 'esp32_substation.ino (Solar Ultrasonic Node with Deep Sleep)'
                   : 'esp_now_common.h (Shared Packet Struct & Channel Config)'}
               </span>
-              <span className="text-[11px] text-emerald-400">Arduino C++ (ESP32)</span>
+              <span className="text-xs text-emerald-400">Arduino C++ (ESP32)</span>
             </div>
 
             <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto max-h-[580px] leading-relaxed select-all">

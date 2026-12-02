@@ -102,7 +102,7 @@ export const Sidebar: React.FC = () => {
         </div>
         <button
           onClick={resetToBrriDefaults}
-          className="text-[11px] text-emerald-400 hover:text-emerald-300 font-medium"
+          className="text-xs text-emerald-400 hover:text-emerald-300 font-medium"
         >
           Reset Defaults
         </button>
@@ -126,9 +126,9 @@ export const Sidebar: React.FC = () => {
             <div className="p-3.5 bg-slate-950/40 space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <label className="text-xs text-slate-400 flex items-center gap-1">
                     Pump HP
-                    <span title="Motor power rating (1 to 10 HP)"><HelpCircle className="w-3 h-3 text-slate-500" /></span>
+                    <span title="Motor power rating (1 to 10 HP)"><HelpCircle className="w-3 h-3 text-slate-400" /></span>
                   </label>
                   <input
                     type="number"
@@ -146,7 +146,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Pump Eff (%)</label>
+                  <label className="text-xs text-slate-400">Pump Eff (%)</label>
                   <input
                     type="number"
                     min="30"
@@ -165,7 +165,7 @@ export const Sidebar: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Motor Eff (%)</label>
+                  <label className="text-xs text-slate-400">Motor Eff (%)</label>
                   <input
                     type="number"
                     min="50"
@@ -181,7 +181,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Cost (BDT/kWh)</label>
+                  <label className="text-xs text-slate-400">Cost (BDT/kWh)</label>
                   <input
                     type="number"
                     min="1"
@@ -201,7 +201,7 @@ export const Sidebar: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Flow (m³/h)</label>
+                  <label className="text-xs text-slate-400">Flow (m³/h)</label>
                   <input
                     type="number"
                     min="10"
@@ -217,7 +217,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Total Head (m)</label>
+                  <label className="text-xs text-slate-400">Total Head (m)</label>
                   <input
                     type="number"
                     min="5"
@@ -252,7 +252,7 @@ export const Sidebar: React.FC = () => {
           {openSections.sensorNetwork && (
             <div className="p-3.5 bg-slate-950/40 space-y-3">
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1">Sensor Model</label>
+                <label className="text-xs text-slate-400 block mb-1">Sensor Model</label>
                 <select
                   value={config.sensorNetwork.sensorModel}
                   onChange={(e) =>
@@ -274,7 +274,7 @@ export const Sidebar: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Interval (min)</label>
+                  <label className="text-xs text-slate-400">Interval (min)</label>
                   <input
                     type="number"
                     min="5"
@@ -293,7 +293,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">ESP-NOW Ch (1-14)</label>
+                  <label className="text-xs text-slate-400">ESP-NOW Ch (1-14)</label>
                   <input
                     type="number"
                     min="1"
@@ -315,7 +315,7 @@ export const Sidebar: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Target PDR (%)</label>
+                  <label className="text-xs text-slate-400">Target PDR (%)</label>
                   <input
                     type="number"
                     min="50"
@@ -334,7 +334,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Antenna H (m)</label>
+                  <label className="text-xs text-slate-400">Antenna H (m)</label>
                   <input
                     type="number"
                     min="0.5"
@@ -373,7 +373,7 @@ export const Sidebar: React.FC = () => {
           {openSections.outlier && (
             <div className="p-3.5 bg-slate-950/40 space-y-3">
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1">Method</label>
+                <label className="text-xs text-slate-400 block mb-1">Method</label>
                 <select
                   value={config.outlier.method}
                   onChange={(e) =>
@@ -396,7 +396,7 @@ export const Sidebar: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Pulses/Cycle</label>
+                  <label className="text-xs text-slate-400">Pulses/Cycle</label>
                   <input
                     type="number"
                     min="5"
@@ -415,7 +415,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Outlier Thresh %</label>
+                  <label className="text-xs text-slate-400">Outlier Thresh %</label>
                   <input
                     type="number"
                     min="10"
@@ -437,7 +437,7 @@ export const Sidebar: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Min Valid Sensors</label>
+                  <label className="text-xs text-slate-400">Min Valid Sensors</label>
                   <input
                     type="number"
                     min="1"
@@ -471,7 +471,7 @@ export const Sidebar: React.FC = () => {
                       }
                       className="rounded bg-slate-800 border-slate-700 text-emerald-500 focus:ring-0"
                     />
-                    <span className="text-[11px] text-slate-300">Auto-exclude {'>'}50% fault</span>
+                    <span className="text-xs text-slate-300">Auto-exclude {'>'}50% fault</span>
                   </label>
                 </div>
               </div>
@@ -495,7 +495,7 @@ export const Sidebar: React.FC = () => {
             <div className="p-3.5 bg-slate-950/40 space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Plot Area (m²)</label>
+                  <label className="text-xs text-slate-400">Plot Area (m²)</label>
                   <input
                     type="number"
                     min="100"
@@ -512,7 +512,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Duration (Days)</label>
+                  <label className="text-xs text-slate-400">Duration (Days)</label>
                   <input
                     type="number"
                     min="150"
@@ -532,16 +532,58 @@ export const Sidebar: React.FC = () => {
                 </div>
               </div>
 
+              {/* Shared percolation baseline and DAD backup trigger (both plots use the same soil model) */}
+              <div className="space-y-1">
+                <label htmlFor="percolation-slider" className="text-xs text-slate-400 flex justify-between">
+                  <span>Ponded percolation + seepage</span>
+                  <span className="font-mono text-slate-200">{(config.field.percolationMmDay ?? 1.6).toFixed(1)} mm/day</span>
+                </label>
+                <input
+                  id="percolation-slider"
+                  type="range"
+                  min="0.8"
+                  max="6"
+                  step="0.2"
+                  value={config.field.percolationMmDay ?? 1.6}
+                  onChange={(e) =>
+                    updateConfig((p) => ({
+                      ...p,
+                      field: { ...p.field, percolationMmDay: parseFloat(e.target.value) },
+                    }))
+                  }
+                  className="w-full accent-emerald-500"
+                />
+                <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                  <span>0.8</span>
+                  <span>Applies to AWD and conventional plots</span>
+                  <span>6.0</span>
+                </div>
+              </div>
+              <label className="flex items-center gap-2 text-xs text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={config.safety.dadTriggerEnabled ?? true}
+                  onChange={(e) =>
+                    updateConfig((p) => ({
+                      ...p,
+                      safety: { ...p.safety, dadTriggerEnabled: e.target.checked },
+                    }))
+                  }
+                  className="accent-emerald-500"
+                />
+                <span>DAD backup trigger (3-DAD tillering, 2-DAD grain filling)</span>
+              </label>
+
               {/* Authentic Mymensingh Boro Transplanting Date Picker */}
               <div className="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Transplanting Date</span>
                   </label>
                   <button
                     onClick={() => toggleModal('calendar', true)}
-                    className="text-[10px] text-sky-400 hover:text-sky-300 font-medium underline"
+                    className="text-[11px] text-sky-400 hover:text-sky-300 font-medium underline"
                   >
                     Climatology Details
                   </button>
@@ -559,7 +601,7 @@ export const Sidebar: React.FC = () => {
                         field: { ...p.field, transplantingDate: e.target.value },
                       }))
                     }
-                    className="flex-1 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-[11px] focus:border-emerald-500 focus:outline-none"
+                    className="flex-1 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs focus:border-emerald-500 focus:outline-none"
                   />
                   <div className="flex items-center gap-1">
                     {(['2024', '2023'] as const).map((yr) => (
@@ -573,7 +615,7 @@ export const Sidebar: React.FC = () => {
                             field: { ...p.field, transplantingDate: newDate },
                           }));
                         }}
-                        className={`px-1.5 py-1 rounded text-[10px] font-mono border ${
+                        className={`px-1.5 py-1 rounded text-[11px] font-mono border ${
                           config.field.transplantingDate.startsWith(yr)
                             ? 'bg-emerald-600 text-white border-emerald-500 font-bold'
                             : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
@@ -585,14 +627,14 @@ export const Sidebar: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="text-[10px] text-slate-400 leading-tight flex items-center justify-between pt-0.5 border-t border-slate-800">
-                  <span className="text-slate-500">Mymensingh (ERA5)</span>
-                  <span className="text-emerald-400 font-mono font-medium">Authentic Agro-Weather</span>
+                <div className="text-[11px] text-slate-400 leading-tight flex items-center justify-between pt-0.5 border-t border-slate-800">
+                  <span className="text-slate-400">Mymensingh (ERA5)</span>
+                  <span className="text-emerald-400 font-mono font-medium">ERA5 reanalysis weather</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1">Sensor Placement</label>
+                <label className="text-xs text-slate-400 block mb-1">Sensor Placement</label>
                 <select
                   value={config.field.sensorPlacement}
                   onChange={(e) =>
@@ -614,7 +656,7 @@ export const Sidebar: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1">Comparison Mode</label>
+                <label className="text-xs text-slate-400 block mb-1">Comparison Mode</label>
                 <div className="grid grid-cols-3 gap-1">
                   {(['AWD', 'Conventional', 'Compare Both'] as IrrigationMethod[]).map((mode) => (
                     <button
@@ -625,7 +667,7 @@ export const Sidebar: React.FC = () => {
                           field: { ...p.field, irrigationMethod: mode },
                         }))
                       }
-                      className={`py-1 text-[10px] rounded border ${
+                      className={`py-1 text-[11px] rounded border ${
                         config.field.irrigationMethod === mode
                           ? 'bg-emerald-600 text-white border-emerald-500 font-semibold'
                           : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -654,7 +696,7 @@ export const Sidebar: React.FC = () => {
           </button>
           {openSections.thresholds && (
             <div className="p-2.5 bg-slate-950/40 space-y-2 overflow-x-auto">
-              <table className="w-full text-[10px] text-slate-300">
+              <table className="w-full text-[11px] text-slate-300">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400">
                     <th className="py-1 text-left">Stage</th>
@@ -690,7 +732,7 @@ export const Sidebar: React.FC = () => {
                             className="w-11 bg-slate-800 border border-slate-700 rounded px-1 py-0.5 text-center text-emerald-400 font-bold"
                           />
                         ) : (
-                          <span className="text-slate-500">N/A</span>
+                          <span className="text-slate-400">N/A</span>
                         )}
                       </td>
                       <td className="py-1 text-right">
@@ -739,30 +781,30 @@ export const Sidebar: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                     100% Solar Autonomous
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/50 px-1.5 py-0.5 rounded">
+                  <span className="text-[11px] font-mono text-emerald-300 bg-emerald-900/50 px-1.5 py-0.5 rounded">
                     0.0 kWh Grid
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-300 leading-relaxed">
+                <p className="text-[11px] text-slate-300 leading-relaxed">
                   All 4 sub-stations are completely off-grid, energized by dedicated solar micro-panels with Li-ion battery buffers. Grid electricity is strictly consumed by the irrigation pump motor.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                 <div className="bg-slate-900 p-2 rounded-lg border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">PV Panel</span>
+                  <span className="text-[11px] text-slate-400 block">PV Panel</span>
                   <strong className="text-white">5.0 W Micro-PV</strong>
                 </div>
                 <div className="bg-slate-900 p-2 rounded-lg border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Battery Buffer</span>
+                  <span className="text-[11px] text-slate-400 block">Battery Buffer</span>
                   <strong className="text-white">2600 mAh (18650)</strong>
                 </div>
                 <div className="bg-slate-900 p-2 rounded-lg border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Deep Sleep</span>
+                  <span className="text-[11px] text-slate-400 block">Deep Sleep</span>
                   <strong className="text-white">20 μA (ESP-NOW)</strong>
                 </div>
                 <div className="bg-slate-900 p-2 rounded-lg border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Float Voltage</span>
+                  <span className="text-[11px] text-slate-400 block">Float Voltage</span>
                   <strong className="text-emerald-400">3.7 - 4.2 V</strong>
                 </div>
               </div>
@@ -786,7 +828,7 @@ export const Sidebar: React.FC = () => {
             <div className="p-3.5 bg-slate-950/40 space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-400">Max Runtime (min)</label>
+                  <label className="text-xs text-slate-400">Max Runtime (min)</label>
                   <input
                     type="number"
                     min="15"
@@ -805,7 +847,7 @@ export const Sidebar: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-400">Anti-Cycling (min)</label>
+                  <label className="text-xs text-slate-400">Anti-Cycling (min)</label>
                   <input
                     type="number"
                     min="30"
@@ -874,7 +916,7 @@ export const Sidebar: React.FC = () => {
           {openSections.configProfiles && (
             <div className="p-3.5 bg-slate-950/40 space-y-3">
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1">Profile Name</label>
+                <label className="text-xs text-slate-400 block mb-1">Profile Name</label>
                 <input
                   type="text"
                   value={profileName}
@@ -884,7 +926,7 @@ export const Sidebar: React.FC = () => {
               </div>
 
               {profileStatus && (
-                <div className="p-2 bg-emerald-950/60 border border-emerald-800/60 rounded text-[11px] text-emerald-300">
+                <div className="p-2 bg-emerald-950/60 border border-emerald-800/60 rounded text-xs text-emerald-300">
                   {profileStatus}
                 </div>
               )}
