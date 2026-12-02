@@ -1,5 +1,6 @@
-import * as ss from 'simple-statistics';
+import * as ss from './stats';
 import { OutlierMethod, OutlierLogEntry, SensorId } from '../types';
+import { SENSOR_MIN_RANGE_CM, SENSOR_MAX_RANGE_CM } from './sensorPhysics';
 
 export interface RawSensorInput {
   sensorId: SensorId;
@@ -51,7 +52,7 @@ export function evaluateOutliersAndConsolidate(
         detail: 'Packet dropped or RSSI below receiver sensitivity threshold',
       });
       outlierLogEntries.push({
-        id: `outlier-${dat}-${s.sensorId}-${Date.now()}-${Math.random()}`,
+        id: `outlier-${dat}-${s.sensorId}-${outlierLogEntries.length}`,
         dat,
         timeStr: nowTime,
         sensorId: s.sensorId,
@@ -68,10 +69,10 @@ export function evaluateOutliersAndConsolidate(
         sensorId: s.sensorId,
         waterLevelCm: s.waterLevelCm,
         reason: 'Range Violation',
-        detail: `Physical ultrasonic distance ${s.rawDistanceCm.toFixed(1)} cm outside limits (20-55 cm)`,
+        detail: `Physical ultrasonic distance ${s.rawDistanceCm.toFixed(1)} cm outside limits (${SENSOR_MIN_RANGE_CM}-${SENSOR_MAX_RANGE_CM} cm)`,
       });
       outlierLogEntries.push({
-        id: `outlier-${dat}-${s.sensorId}-${Date.now()}-${Math.random()}`,
+        id: `outlier-${dat}-${s.sensorId}-${outlierLogEntries.length}`,
         dat,
         timeStr: nowTime,
         sensorId: s.sensorId,
@@ -88,10 +89,11 @@ export function evaluateOutliersAndConsolidate(
 
   // If 0 physically valid sensors
   if (physicallyValidInputs.length === 0) {
-    const fallbackPerched = inputs.length > 0 ? (inputs[0].perchedWaterLevelCm ?? inputs[0].waterLevelCm) : 0;
+    // No trustworthy reading: never fall back to a rejected sensor. The caller holds the last
+    // valid value and the FSM enters STATE_FAULT (pump blocked).
     return {
       consolidatedWaterLevelCm: 0,
-      consolidatedPerchedLevelCm: fallbackPerched,
+      consolidatedPerchedLevelCm: 0,
       validSensors: [],
       rejectedSensors,
       confidenceLevel: 'ZERO (FAULT)',
@@ -141,7 +143,7 @@ export function evaluateOutliersAndConsolidate(
               detail: `Deviated by ${minDev.toFixed(1)} cm below median band (threshold 3.5 cm)`,
             });
             outlierLogEntries.push({
-              id: `outlier-${dat}-${minItem.sensorId}-${Date.now()}-${Math.random()}`,
+              id: `outlier-${dat}-${minItem.sensorId}-${outlierLogEntries.length}`,
               dat,
               timeStr: nowTime,
               sensorId: minItem.sensorId,
@@ -162,7 +164,7 @@ export function evaluateOutliersAndConsolidate(
               detail: `Deviated by ${maxDev.toFixed(1)} cm above median band (threshold 3.5 cm)`,
             });
             outlierLogEntries.push({
-              id: `outlier-${dat}-${maxItem.sensorId}-${Date.now()}-${Math.random()}`,
+              id: `outlier-${dat}-${maxItem.sensorId}-${outlierLogEntries.length}`,
               dat,
               timeStr: nowTime,
               sensorId: maxItem.sensorId,
@@ -193,7 +195,7 @@ export function evaluateOutliersAndConsolidate(
                 detail: `Exceeded median tolerance (>4.0 cm deviation)`,
               });
               outlierLogEntries.push({
-                id: `outlier-${dat}-${item.sensorId}-${Date.now()}-${Math.random()}`,
+                id: `outlier-${dat}-${item.sensorId}-${outlierLogEntries.length}`,
                 dat,
                 timeStr: nowTime,
                 sensorId: item.sensorId,
@@ -238,7 +240,7 @@ export function evaluateOutliersAndConsolidate(
                 detail: `Outside ±2σ band (diff ${diff.toFixed(1)} cm > band ${thresholdBand.toFixed(1)} cm)`,
               });
               outlierLogEntries.push({
-                id: `outlier-${dat}-${item.sensorId}-${Date.now()}-${Math.random()}`,
+                id: `outlier-${dat}-${item.sensorId}-${outlierLogEntries.length}`,
                 dat,
                 timeStr: nowTime,
                 sensorId: item.sensorId,
@@ -279,7 +281,7 @@ export function evaluateOutliersAndConsolidate(
               detail: `Outside [${lowerBound.toFixed(1)}, ${upperBound.toFixed(1)}] IQR fence`,
             });
             outlierLogEntries.push({
-              id: `outlier-${dat}-${item.sensorId}-${Date.now()}-${Math.random()}`,
+              id: `outlier-${dat}-${item.sensorId}-${outlierLogEntries.length}`,
               dat,
               timeStr: nowTime,
               sensorId: item.sensorId,
@@ -317,7 +319,7 @@ export function evaluateOutliersAndConsolidate(
               detail: `Modified Z-Score |z| = ${modZ.toFixed(2)} > 2.2`,
             });
             outlierLogEntries.push({
-              id: `outlier-${dat}-${item.sensorId}-${Date.now()}-${Math.random()}`,
+              id: `outlier-${dat}-${item.sensorId}-${outlierLogEntries.length}`,
               dat,
               timeStr: nowTime,
               sensorId: item.sensorId,

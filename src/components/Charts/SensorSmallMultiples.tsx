@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { SensorId } from '../../types';
-import * as ss from 'simple-statistics';
+import * as ss from '../../engine/stats';
 
 export const SensorSmallMultiples: React.FC = () => {
-  const { records, currentDat, setCurrentDat, config } = useSimulatorStore();
+  const { records, currentDat, setCurrentDat, config } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, setCurrentDat: s.setCurrentDat, config: s.config }))
+  );
   const [hoverDat, setHoverDat] = useState<number | null>(null);
 
   const activeDat = hoverDat !== null ? hoverDat : currentDat;

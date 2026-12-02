@@ -1,5 +1,5 @@
 import React from 'react';
-import { GitCommit, CheckCircle2, AlertTriangle, ShieldCheck, Play } from 'lucide-react';
+import { GitCommit, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export const DecisionGateFlowchart: React.FC = () => {
   return (
@@ -33,7 +33,7 @@ export const DecisionGateFlowchart: React.FC = () => {
       {/* Vector Circuit Schematic Canvas */}
       <div className="w-full overflow-x-auto bg-white rounded-xl border border-neutral-200 p-2 sm:p-4 text-center">
         <img
-          src="/figures/fig_decision_flowchart.svg"
+          src={`${import.meta.env.BASE_URL}figures/fig_decision_flowchart.svg`}
           alt="Fig. 4: Closed-Loop Decision Flowchart"
           className="w-full h-auto max-h-[500px] object-contain mx-auto"
         />

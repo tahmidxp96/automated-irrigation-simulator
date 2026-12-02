@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Filter, AlertTriangle, CheckCircle, Search, ArrowUpDown } from 'lucide-react';
 
 export const OutlierLog: React.FC = () => {
-  const { allOutlierLogs, metrics, records } = useSimulatorStore();
+  const { allOutlierLogs, metrics, records } = useSimulatorStore(
+    useShallow((s) => ({ allOutlierLogs: s.allOutlierLogs, metrics: s.metrics, records: s.records }))
+  );
 
   const [sensorFilter, setSensorFilter] = useState<string>('ALL');
   const [reasonFilter, setReasonFilter] = useState<string>('ALL');
@@ -111,7 +114,7 @@ export const OutlierLog: React.FC = () => {
               );
             })}
           </div>
-          <p className="text-[10px] text-slate-400 mt-3 italic">
+          <p className="text-[11px] text-slate-400 mt-3 italic">
             Nodes with high outlier rates indicate acoustic attenuation or physical pipe obstruction.
           </p>
         </div>
@@ -151,7 +154,7 @@ export const OutlierLog: React.FC = () => {
               <text x="420" y="155" fill="#64748b" fontSize="9" textAnchor="end">DAT {records.length - 1}</text>
             </svg>
           </div>
-          <span className="text-[10px] text-slate-400 mt-2 italic">
+          <span className="text-[11px] text-slate-400 mt-2 italic">
             Continuous tracking ensures sensors are auto-isolated before corrupting central decision rules.
           </span>
         </div>
@@ -234,7 +237,7 @@ export const OutlierLog: React.FC = () => {
             <tbody className="divide-y divide-slate-800/60">
               {sortedLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-4 text-center text-slate-500 italic">
+                  <td colSpan={7} className="p-4 text-center text-slate-400 italic">
                     No outlier records match the current filter selection.
                   </td>
                 </tr>
@@ -252,7 +255,7 @@ export const OutlierLog: React.FC = () => {
                       {log.rawReadingCm.toFixed(1)} cm
                     </td>
                     <td className="p-2 text-slate-300">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-rose-500/10 text-rose-300 border border-rose-500/20">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] bg-rose-500/10 text-rose-300 border border-rose-500/20">
                         {log.reason}
                       </span>
                     </td>
