@@ -18,20 +18,13 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { SensorModel, OutlierMethod, SensorPlacement, IrrigationMethod } from '../../types';
 
 export const Sidebar: React.FC = () => {
-  const {
-    config,
-    updateConfig,
-    updateThreshold,
-    resetToBrriDefaults,
-    saveConfigToStorage,
-    loadConfigFromStorage,
-    exportConfigJson,
-    importConfigJson,
-    toggleModal,
-  } = useSimulatorStore();
+  const { config, updateConfig, updateThreshold, resetToBrriDefaults, saveConfigToStorage, loadConfigFromStorage, exportConfigJson, importConfigJson, toggleModal } = useSimulatorStore(
+    useShallow((s) => ({ config: s.config, updateConfig: s.updateConfig, updateThreshold: s.updateThreshold, resetToBrriDefaults: s.resetToBrriDefaults, saveConfigToStorage: s.saveConfigToStorage, loadConfigFromStorage: s.loadConfigFromStorage, exportConfigJson: s.exportConfigJson, importConfigJson: s.importConfigJson, toggleModal: s.toggleModal }))
+  );
 
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     pump: true,

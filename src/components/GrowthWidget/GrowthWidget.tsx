@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import {
   RotateCw,
   Sun,
@@ -11,7 +12,9 @@ import {
 } from 'lucide-react';
 
 export const GrowthWidget: React.FC = () => {
-  const { records, currentDat, config } = useSimulatorStore();
+  const { records, currentDat, config } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, config: s.config }))
+  );
   const currentRecord = records[currentDat] || records[0];
   const maxDat = config.field.growthDurationDays;
 

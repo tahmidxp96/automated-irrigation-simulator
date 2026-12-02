@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { SensorId } from '../../types';
 import {
   Droplets,
@@ -15,11 +16,13 @@ import {
   Clock,
   Table,
 } from 'lucide-react';
-import * as ss from 'simple-statistics';
+import * as ss from '../../engine/stats';
 import { saveAs } from 'file-saver';
 
 export const ResultsDashboard: React.FC = () => {
-  const { metrics, records, config } = useSimulatorStore();
+  const { metrics, records, config } = useSimulatorStore(
+    useShallow((s) => ({ metrics: s.metrics, records: s.records, config: s.config }))
+  );
 
   // Export Pump Status Log CSV
   const handleExportPumpLogCsv = () => {

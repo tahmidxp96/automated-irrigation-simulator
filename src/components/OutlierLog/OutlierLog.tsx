@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Filter, AlertTriangle, CheckCircle, Search, ArrowUpDown } from 'lucide-react';
 
 export const OutlierLog: React.FC = () => {
-  const { allOutlierLogs, metrics, records } = useSimulatorStore();
+  const { allOutlierLogs, metrics, records } = useSimulatorStore(
+    useShallow((s) => ({ allOutlierLogs: s.allOutlierLogs, metrics: s.metrics, records: s.records }))
+  );
 
   const [sensorFilter, setSensorFilter] = useState<string>('ALL');
   const [reasonFilter, setReasonFilter] = useState<string>('ALL');

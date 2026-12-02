@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { PumpingEvent } from '../../types';
 
 export const PumpingGantt: React.FC = () => {
-  const { awdEvents, config, metrics, setCurrentDat } = useSimulatorStore();
+  const { awdEvents, config, metrics, setCurrentDat } = useSimulatorStore(
+    useShallow((s) => ({ awdEvents: s.awdEvents, config: s.config, metrics: s.metrics, setCurrentDat: s.setCurrentDat }))
+  );
   const [selectedEvent, setSelectedEvent] = useState<PumpingEvent | null>(null);
 
   const totalDays = config.field.growthDurationDays;

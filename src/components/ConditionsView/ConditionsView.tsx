@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import {
   Cpu,
   Terminal,
@@ -25,7 +26,9 @@ import {
 } from 'lucide-react';
 
 export const ConditionsView: React.FC = () => {
-  const { config, records, currentDat } = useSimulatorStore();
+  const { config, records, currentDat } = useSimulatorStore(
+    useShallow((s) => ({ config: s.config, records: s.records, currentDat: s.currentDat }))
+  );
   const currentRecord = records[currentDat] || records[0];
 
   const [activeSubTab, setActiveSubTab] = useState<'matrix' | 'evaluator' | 'code' | 'physical_study' | 'wiring'>('matrix');

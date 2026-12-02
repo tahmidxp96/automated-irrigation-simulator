@@ -1,9 +1,12 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Zap, Gauge, ShieldCheck, DollarSign, Clock } from 'lucide-react';
 
 export const PowerDashboard: React.FC = () => {
-  const { metrics, records, config, currentDat } = useSimulatorStore();
+  const { metrics, records, config, currentDat } = useSimulatorStore(
+    useShallow((s) => ({ metrics: s.metrics, records: s.records, config: s.config, currentDat: s.currentDat }))
+  );
   const currentRecord = records[currentDat] || records[0];
 
   // Pure pump electromechanical & hydraulic calculations

@@ -12,10 +12,13 @@ import {
   Compass,
 } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { getMymensinghWeatherSlice } from '../../data/mymensinghWeatherData';
 
 export const CalendarModal: React.FC = () => {
-  const { isCalendarModalOpen, toggleModal, config, updateConfig } = useSimulatorStore();
+  const { isCalendarModalOpen, toggleModal, config, updateConfig } = useSimulatorStore(
+    useShallow((s) => ({ isCalendarModalOpen: s.isCalendarModalOpen, toggleModal: s.toggleModal, config: s.config, updateConfig: s.updateConfig }))
+  );
   const [selectedDate, setSelectedDate] = useState<string>(
     config.field.transplantingDate || '2024-01-15'
   );

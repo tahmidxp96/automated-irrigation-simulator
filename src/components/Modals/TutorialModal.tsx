@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { X, Sparkles, CheckCircle, AlertTriangle, ArrowRight } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { OutlierMethod } from '../../types';
-import * as ss from 'simple-statistics';
+import * as ss from '../../engine/stats';
 
 export const TutorialModal: React.FC = () => {
-  const { isTutorialModalOpen, toggleModal } = useSimulatorStore();
+  const { isTutorialModalOpen, toggleModal } = useSimulatorStore(
+    useShallow((s) => ({ isTutorialModalOpen: s.isTutorialModalOpen, toggleModal: s.toggleModal }))
+  );
 
   const [selectedMethod, setSelectedMethod] = useState<OutlierMethod>('Median Filter');
   const [s1, setS1] = useState<number>(-13.8);

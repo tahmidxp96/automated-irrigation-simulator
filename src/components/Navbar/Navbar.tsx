@@ -22,34 +22,12 @@ import {
   PanelLeft,
 } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 
 export const Navbar: React.FC = () => {
-  const {
-    records,
-    currentDat,
-    isPlaying,
-    playbackSpeed,
-    forcedMalfunctionSensor,
-    theme,
-    isSidebarOpen,
-    toggleSidebar,
-    configHistory,
-    historyIndex,
-    config,
-    setIsPlaying,
-    setPlaybackSpeed,
-    setCurrentDat,
-    stepDat,
-    skipToStage,
-    resetSimulation,
-    randomizeWeather,
-    setForcedMalfunctionSensor,
-    resetToBrriDefaults,
-    setTheme,
-    toggleModal,
-    undo,
-    redo,
-  } = useSimulatorStore();
+  const { records, currentDat, isPlaying, playbackSpeed, forcedMalfunctionSensor, theme, isSidebarOpen, toggleSidebar, configHistory, historyIndex, config, setIsPlaying, setPlaybackSpeed, setCurrentDat, stepDat, skipToStage, resetSimulation, randomizeWeather, setForcedMalfunctionSensor, resetToBrriDefaults, setTheme, toggleModal, undo, redo } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, isPlaying: s.isPlaying, playbackSpeed: s.playbackSpeed, forcedMalfunctionSensor: s.forcedMalfunctionSensor, theme: s.theme, isSidebarOpen: s.isSidebarOpen, toggleSidebar: s.toggleSidebar, configHistory: s.configHistory, historyIndex: s.historyIndex, config: s.config, setIsPlaying: s.setIsPlaying, setPlaybackSpeed: s.setPlaybackSpeed, setCurrentDat: s.setCurrentDat, stepDat: s.stepDat, skipToStage: s.skipToStage, resetSimulation: s.resetSimulation, randomizeWeather: s.randomizeWeather, setForcedMalfunctionSensor: s.setForcedMalfunctionSensor, resetToBrriDefaults: s.resetToBrriDefaults, setTheme: s.setTheme, toggleModal: s.toggleModal, undo: s.undo, redo: s.redo }))
+  );
 
   const currentRecord = records[currentDat] || records[0];
   const maxDat = config.field.growthDurationDays;
