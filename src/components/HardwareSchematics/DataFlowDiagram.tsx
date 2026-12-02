@@ -1,5 +1,5 @@
 import React from 'react';
-import { GitBranch, Database, Cpu, Radio, ShieldAlert } from 'lucide-react';
+import { Database, Cpu, Radio } from 'lucide-react';
 
 export const DataFlowDiagram: React.FC = () => {
   return (

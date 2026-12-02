@@ -15,7 +15,7 @@ export const CitationModal: React.FC = () => {
 
   if (!isCitationModalOpen) return null;
 
-  const citationText = `${authorName} (2026). Automated Precision AWD Irrigation Simulator for BRRI dhan29 with 4-Sensor Outlier Rejection (v1.0.0) [Software]. ${institution}. https://github.com/tahmidxp96/awd-irrigation-simulator`;
+  const citationText = `${authorName} (2026). Automated Precision AWD Irrigation Simulator for BRRI dhan29 with 4-Sensor Outlier Rejection (v1.0.0) [Software]. ${institution}. https://github.com/tahmidxp96/automated-irrigation-simulator`;
 
   const bibtexText = `@software{khan2026awd,
   author = {${authorName}},
@@ -23,7 +23,7 @@ export const CitationModal: React.FC = () => {
   version = {1.0.0},
   year = {2026},
   institution = {${institution}},
-  url = {https://github.com/tahmidxp96/awd-irrigation-simulator}
+  url = {https://github.com/tahmidxp96/automated-irrigation-simulator}
 }`;
 
   const handleCopy = (text: string) => {
@@ -160,7 +160,7 @@ export const CitationModal: React.FC = () => {
                 <div>
                   <strong className="text-white">Open-Meteo ERA5 Mymensingh Reanalysis (2023–2024):</strong>{' '}
                   <span className="text-slate-400">
-                    Authentic empirical dataset for Mymensingh (24.7471°N, 90.4203°E) encompassing daily solar radiation, photoperiod daylight hours, sunshine duration, morning mist index, precipitation, and ambient temperature. Zero synthetic mock data.
+                    Daily ERA5 reanalysis weather for Mymensingh (24.7471°N, 90.4203°E): solar radiation, daylight hours, sunshine duration, precipitation and temperature, with a derived morning-mist index. Reanalysis is a model product, not station measurements (Hersbach et al., 2020).
                   </span>
                 </div>
               </li>

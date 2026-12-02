@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, ShieldCheck, Cpu, Clock, Activity } from 'lucide-react';
+import { ShieldCheck, Clock, Activity } from 'lucide-react';
 
 export const GatewaySchematic: React.FC = () => {
   return (
