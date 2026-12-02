@@ -155,7 +155,7 @@ flowchart TB
     STORE --> SIM
     DATA --> SIM
     UI --> EXPORT
-    SIM -. scripts/export_simulation_data.ts .-> THESIS
+    SIM -.->|"export_simulation_data.ts"| THESIS
 ```
 
 - **The engine is UI-free.** `src/engine/` is plain TypeScript with no React dependency, so the same code drives the browser app, the Vitest unit tests and the thesis data export.
