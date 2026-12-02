@@ -25,6 +25,5 @@ dist-ssr
 *.sw?
 
 # Generated previews
-thesis/output/*.pdf
 coverage
 __pycache__/

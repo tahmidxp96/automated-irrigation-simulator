@@ -34,7 +34,6 @@
 - [How it works](#how-it-works)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
-- [The thesis](#the-thesis)
 - [2021 prototype and firmware](#2021-prototype-and-firmware)
 - [Repository layout](#repository-layout)
 - [CI and deployment](#ci-and-deployment)
@@ -46,7 +45,7 @@
 
 Alternate Wetting and Drying lets a rice field dry down below the soil surface before it is re-flooded, which saves irrigation water without the yield penalty of continuous drought. The catch is that farmers have to walk out and read a perforated field-water tube by hand. This project designs a controller that does that automatically: **four ultrasonic sensors** sit over field-water tubes in the four corners of a plot, a **consensus filter** throws out faulty readings, and a **stage-aware state machine** decides when to switch the pump on and off.
 
-The simulator runs a full 157-day Boro season for **BRRI dhan29** in **Mymensingh, Bangladesh**, one day at a time, on real ERA5 reanalysis weather. Every run compares the AWD controller against conventional continuous flooding under the same weather, soil and pump, then turns the result into charts, energy and cost figures, publication figures and a working paper that updates as you change the settings.
+The simulator runs a full 157-day Boro season for **BRRI dhan29** in **Mymensingh, Bangladesh**, one day at a time, on real ERA5 reanalysis weather. Every run compares the AWD controller against conventional continuous flooding under the same weather, soil and pump, then turns the result into charts, energy and cost figures and publication figures that update as you change the settings.
 
 > [!IMPORTANT]
 > **This is a simulation study, not a field trial.** Seasonal water, energy and pumping results come from the model in [`src/engine/`](src/engine). The only measured data in the project is the **2021 lysimeter calibration** of the prototype sensors (see [`docs-2021/`](docs-2021)). Grain yield is an assumed constant (7.2 t/ha for both methods), not a model output. A field season with the four-tube system is still needed to confirm the results.
@@ -83,7 +82,6 @@ All figures below are simulation outputs for the default configuration (transpla
 | 🧪 **Outliers** | Every reading rejected by the range gate or consensus filter, which sensor it came from, and why it was rejected. Inject sensor faults from the toolbar to stress-test the filter. |
 | 🏁 **Results** | Season KPIs and a head-to-head AWD vs conventional table, including stage-by-stage water supply against BRRI requirements. |
 | 🖼️ **Figures** | Publication-quality figures generated from the current run. |
-| 📄 **Paper** | A working IEEE-style manuscript whose numbers update with your settings. Export it to PDF, Word or a LaTeX ZIP. |
 | 🎛️ **Everything is adjustable** | Pump, sensor network, outlier method, field, stage thresholds, safety rules and power settings live in the sidebar, with undo and redo, a season picker, side-by-side compare mode and CSV/PDF/ZIP export. |
 | 🔁 **Deterministic** | Every random draw uses a seeded generator, so the same settings always reproduce the same season. |
 
@@ -96,11 +94,10 @@ All figures below are simulation outputs for the default configuration (transpla
   </tr>
   <tr>
     <td><img src="docs/screenshots/outliers.png" alt="Outliers tab: rejection distribution by sensor"/><p align="center"><sub><b>Outliers</b>: rejections by sub-station</sub></p></td>
-    <td><img src="docs/screenshots/thesis.png" alt="Paper tab: live manuscript"/><p align="center"><sub><b>Paper</b>: live manuscript with PDF, Word and LaTeX export</sub></p></td>
+    <td><img src="docs/screenshots/firmware.png" alt="Firmware tab: controller rules and daily decision log"/><p align="center"><sub><b>Firmware</b>: controller rules and daily log</sub></p></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/firmware.png" alt="Firmware tab: controller rules and daily decision log"/><p align="center"><sub><b>Firmware</b>: controller rules and daily log</sub></p></td>
-    <td><img src="docs/screenshots/power.png" alt="Energy and Cost tab"/><p align="center"><sub><b>Energy & Cost</b>: pump and sensor-node energy</sub></p></td>
+    <td colspan="2" align="center"><img src="docs/screenshots/power.png" alt="Energy and Cost tab" width="50%"/><p align="center"><sub><b>Energy & Cost</b>: pump and sensor-node energy</sub></p></td>
   </tr>
 </table>
 
@@ -129,7 +126,7 @@ flowchart LR
 | **Controller** | Six growth stages. Safe AWD (−15 cm) in tillering and grain filling, mild AWD (−10 cm) at panicle initiation, continuous shallow flood at establishment and flowering, drainage before harvest. A days-after-disappearance (DAD) backup trigger, a 60-minute pump watchdog and a 120-minute anti-cycling rest add safety. |
 | **Conventional reference** | Same weather, soil and pump; re-flood to 6 cm whenever ponding falls to 2 cm |
 
-The full set of equations is available in the app under **Equations** and in the thesis.
+The full set of equations is available in the app under **Equations**.
 
 ## Architecture
 
@@ -137,7 +134,7 @@ The full set of equations is available in the app under **Equations** and in the
 flowchart TB
     subgraph UI["React UI (src/components)"]
         NAV[Navbar and toolbar] --- SIDE[Sidebar parameters]
-        TABS["Tabs: Field & System · Firmware · Charts · Energy & Cost<br/>Figures · Outliers · Results · Paper"]
+        TABS["Tabs: Field & System · Firmware · Charts · Energy & Cost<br/>Figures · Outliers · Results"]
     end
     STORE["Zustand store<br/>src/store/useSimulatorStore.ts<br/>config, undo/redo, active day"]
     subgraph ENGINE["Simulation engine (src/engine, pure TypeScript)"]
@@ -147,22 +144,20 @@ flowchart TB
         SIM --> REAL[fieldRealism.ts]
         SIM --> STATS[stats.ts]
     end
-    DATA[("src/data<br/>ERA5 weather,<br/>sensitivity summary")]
-    EXPORT["Exports<br/>PDF · Word · LaTeX · CSV · ZIP"]
-    THESIS["thesis/ pipeline<br/>Python figures + .docx"]
+    DATA[("src/data<br/>ERA5 weather")]
+    EXPORT["Exports<br/>PDF · CSV · ZIP"]
 
     UI <--> STORE
     STORE --> SIM
     DATA --> SIM
     UI --> EXPORT
-    SIM -.->|"export_simulation_data.ts"| THESIS
 ```
 
-- **The engine is UI-free.** `src/engine/` is plain TypeScript with no React dependency, so the same code drives the browser app, the Vitest unit tests and the thesis data export.
+- **The engine is UI-free.** `src/engine/` is plain TypeScript with no React dependency, so the same code drives the browser app and the Vitest unit tests.
 - **State lives in one Zustand store**, which holds the configuration, undo/redo history and the current day. Results are recomputed from the configuration, so every view stays consistent.
 - **The site is fully static.** There is no backend: the app is built by Vite and served from GitHub Pages, and exports are generated in the browser with jsPDF, JSZip and KaTeX.
 
-**Tech stack:** React 19, TypeScript 6, Vite 8, Tailwind CSS 4, Zustand, KaTeX, jsPDF, JSZip, lucide-react, Vitest and oxlint. The thesis pipeline uses Python with matplotlib and python-docx.
+**Tech stack:** React 19, TypeScript 6, Vite 8, Tailwind CSS 4, Zustand, KaTeX, jsPDF, JSZip, lucide-react, Vitest and oxlint.
 
 ## Quick start
 
@@ -183,23 +178,6 @@ npm run dev          # http://localhost:5173
 | `npm run typecheck` | Type-check with `tsc -b` |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
-| `npm run thesis` | Regenerate the thesis data, figures and Word document |
-
-## The thesis
-
-> **Design, Prototype Calibration and Simulation-Based Evaluation of a Multi-Sensor Controller for Safe Alternate Wetting and Drying in Boro Rice**
-> Md. Tahmid Hassan Khan, Department of Farm Power and Machinery, Bangladesh Agricultural University
-
-The thesis ([`thesis/output/Thesis_Automated_AWD_Irrigation_Khan.docx`](thesis/output/Thesis_Automated_AWD_Irrigation_Khan.docx)) is built entirely from simulator output, so every number in it can be traced back to the code. It reports two parts separately: the measured 2021 sensor calibration, and the simulated seasonal performance of the proposed field controller.
-
-To regenerate it:
-
-```bash
-pip install -r thesis/requirements.txt
-npm run thesis
-```
-
-This exports the default run and the sensitivity analysis (6 planting dates × 3 percolation rates × DAD trigger on/off) to `thesis/simulation_data.json`, renders the equations and figures, and writes the Word document. Bracketed placeholders (supervisor, acknowledgements) are filled in by hand.
 
 ## 2021 prototype and firmware
 
@@ -218,13 +196,11 @@ Credentials have been removed from the firmware. Set your own Blynk token and Wi
 .
 ├── src/
 │   ├── engine/          # simulation engine, sensor physics, outlier rejection, FSM, stats (+ tests)
-│   ├── components/      # React UI: tabs, charts, schematics, modals, paper view
+│   ├── components/      # React UI: tabs, charts, schematics, modals
 │   ├── store/           # Zustand store
-│   ├── data/            # ERA5 weather and generated sensitivity summary
-│   └── utils/           # Word manuscript export
+│   └── data/            # ERA5 weather data
 ├── public/figures/      # publication figures and schematics used by the app
-├── scripts/             # thesis data export
-├── thesis/              # figure, equation and manuscript generators, and the built thesis
+├── scripts/             # figure generation helpers
 ├── firmware/            # 2021 prototype firmware (credentials removed)
 ├── docs-2021/           # 2021 prototype reports and calibration
 ├── docs/screenshots/    # README screenshots
