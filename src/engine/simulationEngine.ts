@@ -1,4 +1,4 @@
-import * as ss from 'simple-statistics';
+import * as ss from './stats';
 import {
   SimulatorConfig,
   DailySimulationRecord,

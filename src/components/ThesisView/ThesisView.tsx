@@ -1,8 +1,10 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { generateMainTex, BIBTEX_CONTENT } from './latexTemplate';
 import { SubstationSchematic, GatewaySchematic, DataFlowDiagram, DecisionGateFlowchart } from '../HardwareSchematics';
 import katex from 'katex';
+import 'katex/dist/katex.min.css';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import { exportManuscriptToDocx, exportManuscriptToDoc } from '../../utils/exportWordManuscript';
@@ -210,7 +212,9 @@ const FIGURES_METADATA = [
 ];
 
 export const ThesisView: React.FC = () => {
-  const { metrics, config } = useSimulatorStore();
+  const { metrics, config } = useSimulatorStore(
+    useShallow((s) => ({ metrics: s.metrics, config: s.config }))
+  );
 
   // Overleaf Workspace States
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -538,7 +542,7 @@ export const ThesisView: React.FC = () => {
 
       for (const fig of figureNames) {
         try {
-          const res = await fetch(`/figures/${fig}`);
+          const res = await fetch(`${import.meta.env.BASE_URL}figures/${fig}`);
           if (res.ok) {
             const blob = await res.blob();
             figuresFolder?.file(fig, blob);
@@ -1131,7 +1135,7 @@ export const ThesisView: React.FC = () => {
                 <div className="p-4 space-y-4 max-w-xl mx-auto font-sans">
                   <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-900 p-2 shadow-xl">
                     <img
-                      src={`/figures/${selectedFigure.name}`}
+                      src={`${import.meta.env.BASE_URL}figures/${selectedFigure.name}`}
                       alt={selectedFigure.title}
                       className="w-full rounded-lg max-h-[380px] object-contain mx-auto"
                     />
@@ -1386,7 +1390,7 @@ export const ThesisView: React.FC = () => {
                     {/* Figure 1: Substation Hardware Schematic */}
                     <div className="my-6 bg-white p-2 rounded-lg border border-neutral-300 text-center space-y-2 shadow-sm">
                       <img
-                        src="/figures/fig_substation_schematic.svg"
+                        src={`${import.meta.env.BASE_URL}figures/fig_substation_schematic.svg`}
                         alt="Fig. 1: Sub-Station Architecture"
                         className="w-full h-auto max-h-[460px] object-contain mx-auto"
                       />
@@ -1411,7 +1415,7 @@ export const ThesisView: React.FC = () => {
                     {/* Figure 2: Gateway Controller & Contactor Driver */}
                     <div className="my-6 bg-white p-2 rounded-lg border border-neutral-300 text-center space-y-2 shadow-sm">
                       <img
-                        src="/figures/fig_gateway_schematic.svg"
+                        src={`${import.meta.env.BASE_URL}figures/fig_gateway_schematic.svg`}
                         alt="Fig. 2: Gateway Controller Architecture"
                         className="w-full h-auto max-h-[460px] object-contain mx-auto"
                       />
@@ -1436,7 +1440,7 @@ export const ThesisView: React.FC = () => {
                     {/* Figure 3: Data Flow Diagram */}
                     <div className="my-6 bg-white p-2 rounded-lg border border-neutral-300 text-center space-y-2 shadow-sm">
                       <img
-                        src="/figures/fig_data_flow_diagram.svg"
+                        src={`${import.meta.env.BASE_URL}figures/fig_data_flow_diagram.svg`}
                         alt="Fig. 3: Data Flow Diagram"
                         className="w-full h-auto max-h-[480px] object-contain mx-auto"
                       />
@@ -1458,7 +1462,7 @@ export const ThesisView: React.FC = () => {
                     {/* Figure 4: Decision Flowchart & FSM */}
                     <div className="my-6 bg-white p-2 rounded-lg border border-neutral-300 text-center space-y-2 shadow-sm">
                       <img
-                        src="/figures/fig_decision_flowchart.svg"
+                        src={`${import.meta.env.BASE_URL}figures/fig_decision_flowchart.svg`}
                         alt="Fig. 4: Closed-Loop Decision Flowchart"
                         className="w-full h-auto max-h-[480px] object-contain mx-auto"
                       />
@@ -1680,7 +1684,7 @@ export const ThesisView: React.FC = () => {
               {/* Embedded Figure 5 */}
               <div className="my-5 bg-white p-3 rounded-lg border border-neutral-300 shadow-sm text-center space-y-2">
                 <img
-                  src="/figures/fig1_seasonal_hydrology.png"
+                  src={`${import.meta.env.BASE_URL}figures/fig1_seasonal_hydrology.png`}
                   alt="Fig. 5: Seasonal Hydrology Record"
                   className="w-full rounded border border-neutral-200 max-h-[420px] object-contain mx-auto"
                 />
@@ -1758,7 +1762,7 @@ export const ThesisView: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white p-3 rounded-lg border border-neutral-300 shadow-sm text-center space-y-2">
                 <img
-                  src="/figures/fig2_stage_water_balance.png"
+                  src={`${import.meta.env.BASE_URL}figures/fig2_stage_water_balance.png`}
                   alt="Fig. 6: Cumulative Water and Energy"
                   className="w-full rounded border border-neutral-200 max-h-[260px] object-contain mx-auto"
                 />
@@ -1769,7 +1773,7 @@ export const ThesisView: React.FC = () => {
 
               <div className="bg-white p-3 rounded-lg border border-neutral-300 shadow-sm text-center space-y-2">
                 <img
-                  src="/figures/fig3_pumping_chronology.png"
+                  src={`${import.meta.env.BASE_URL}figures/fig3_pumping_chronology.png`}
                   alt="Fig. 7: Pumping Chronology"
                   className="w-full rounded border border-neutral-200 max-h-[260px] object-contain mx-auto"
                 />
@@ -1789,7 +1793,7 @@ export const ThesisView: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-white p-3 rounded-lg border border-neutral-300 shadow-sm text-center space-y-2">
                   <img
-                    src="/figures/fig4_sensor_calibration.png"
+                    src={`${import.meta.env.BASE_URL}figures/fig4_sensor_calibration.png`}
                     alt="Fig. 8: Sensor Calibration"
                     className="w-full rounded border border-neutral-200 max-h-[260px] object-contain mx-auto"
                   />
@@ -1800,7 +1804,7 @@ export const ThesisView: React.FC = () => {
 
                 <div className="bg-white p-3 rounded-lg border border-neutral-300 shadow-sm text-center space-y-2">
                   <img
-                    src="/figures/fig5_quadrant_heterogeneity.png"
+                    src={`${import.meta.env.BASE_URL}figures/fig5_quadrant_heterogeneity.png`}
                     alt="Fig. 9: Spatial Heterogeneity"
                     className="w-full rounded border border-neutral-200 max-h-[260px] object-contain mx-auto"
                   />

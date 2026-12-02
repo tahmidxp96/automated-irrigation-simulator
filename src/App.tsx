@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { useSimulatorStore, ActiveTab } from './store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Navbar } from './components/Navbar/Navbar';
 import { Sidebar } from './components/Sidebar/Sidebar';
 import { GrowthWidget } from './components/GrowthWidget/GrowthWidget';
@@ -9,18 +10,10 @@ import { SensorSmallMultiples } from './components/Charts/SensorSmallMultiples';
 import { CumulativeWaterChart } from './components/Charts/CumulativeWaterChart';
 import { PumpingGantt } from './components/Charts/PumpingGantt';
 import { PowerDashboard } from './components/PowerDashboard/PowerDashboard';
-import { ResearchFigures } from './components/ResearchFigures/ResearchFigures';
 import { OutlierLog } from './components/OutlierLog/OutlierLog';
 import { ResultsDashboard } from './components/ResultsDashboard/ResultsDashboard';
 import { CompareView } from './components/CompareView/CompareView';
-import { ConditionsView } from './components/ConditionsView/ConditionsView';
-import { ThesisView } from './components/ThesisView/ThesisView';
 
-import { EquationModal } from './components/Modals/EquationModal';
-import { TutorialModal } from './components/Modals/TutorialModal';
-import { CitationModal } from './components/Modals/CitationModal';
-import { ExportModal } from './components/Modals/ExportModal';
-import { CalendarModal } from './components/Modals/CalendarModal';
 
 import {
   Activity,
@@ -38,16 +31,27 @@ import {
   PanelLeft,
 } from 'lucide-react';
 
+// Heavy, rarely-first-visited views and modals are code-split so KaTeX, jsPDF, JSZip and the
+// manuscript only download when the user opens them.
+const ResearchFigures = lazy(() => import('./components/ResearchFigures/ResearchFigures').then((m) => ({ default: m.ResearchFigures })));
+const ConditionsView = lazy(() => import('./components/ConditionsView/ConditionsView').then((m) => ({ default: m.ConditionsView })));
+const ThesisView = lazy(() => import('./components/ThesisView/ThesisView').then((m) => ({ default: m.ThesisView })));
+const EquationModal = lazy(() => import('./components/Modals/EquationModal').then((m) => ({ default: m.EquationModal })));
+const TutorialModal = lazy(() => import('./components/Modals/TutorialModal').then((m) => ({ default: m.TutorialModal })));
+const CitationModal = lazy(() => import('./components/Modals/CitationModal').then((m) => ({ default: m.CitationModal })));
+const ExportModal = lazy(() => import('./components/Modals/ExportModal').then((m) => ({ default: m.ExportModal })));
+const CalendarModal = lazy(() => import('./components/Modals/CalendarModal').then((m) => ({ default: m.CalendarModal })));
+
+const TabFallback = () => (
+  <div className="p-8 text-center text-sm text-slate-400" role="status">
+    Loading…
+  </div>
+);
+
 export function App() {
-  const {
-    activeTab,
-    setActiveTab,
-    compareMode,
-    setCompareMode,
-    theme,
-    isSidebarOpen,
-    toggleSidebar,
-  } = useSimulatorStore();
+  const { activeTab, setActiveTab, compareMode, setCompareMode, theme, isSidebarOpen, toggleSidebar, isEquationsModalOpen, isTutorialModalOpen, isCitationModalOpen, isExportModalOpen, isCalendarModalOpen } = useSimulatorStore(
+    useShallow((s) => ({ activeTab: s.activeTab, setActiveTab: s.setActiveTab, compareMode: s.compareMode, setCompareMode: s.setCompareMode, theme: s.theme, isSidebarOpen: s.isSidebarOpen, toggleSidebar: s.toggleSidebar, isEquationsModalOpen: s.isEquationsModalOpen, isTutorialModalOpen: s.isTutorialModalOpen, isCitationModalOpen: s.isCitationModalOpen, isExportModalOpen: s.isExportModalOpen, isCalendarModalOpen: s.isCalendarModalOpen }))
+  );
   const [isSidebarMobileOpen, setIsSidebarMobileOpen] = useState(false);
 
   const tabs: { id: ActiveTab; label: string; icon: React.FC<{ className?: string }> }[] = [
@@ -187,6 +191,7 @@ export function App() {
 
           {/* Active Tab Contents */}
           <div className="flex-1 space-y-4">
+            <Suspense fallback={<TabFallback />}>
             {activeTab === 'diagram' && <SystemDiagram />}
             {activeTab === 'conditions' && <ConditionsView />}
 
@@ -208,17 +213,20 @@ export function App() {
             {activeTab === 'results' && <ResultsDashboard />}
 
             {activeTab === 'thesis' && <ThesisView />}
+            </Suspense>
           </div>
         </main>
       </div>
 
       {/* Global Modals */}
       <div className="no-print">
-        <EquationModal />
-        <TutorialModal />
-        <CitationModal />
-        <ExportModal />
-        <CalendarModal />
+        <Suspense fallback={null}>
+          {isEquationsModalOpen && <EquationModal />}
+          {isTutorialModalOpen && <TutorialModal />}
+          {isCitationModalOpen && <CitationModal />}
+          {isExportModalOpen && <ExportModal />}
+          {isCalendarModalOpen && <CalendarModal />}
+        </Suspense>
       </div>
     </div>
   );
