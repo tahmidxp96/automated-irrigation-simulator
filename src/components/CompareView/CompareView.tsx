@@ -1,8 +1,11 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 
 export const CompareView: React.FC = () => {
-  const { records, currentDat, metrics, config } = useSimulatorStore();
+  const { records, currentDat, metrics, config } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, metrics: s.metrics, config: s.config }))
+  );
   const currentRecord = records[currentDat] || records[0];
 
   const awdLevel = currentRecord.perchedWaterLevelCm;

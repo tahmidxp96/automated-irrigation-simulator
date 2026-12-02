@@ -1,11 +1,14 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Image as ImageIcon, FileCode, CheckCircle2 } from 'lucide-react';
-import * as ss from 'simple-statistics';
+import * as ss from '../../engine/stats';
 import { saveAs } from 'file-saver';
 
 export const ResearchFigures: React.FC = () => {
-  const { records, metrics, config } = useSimulatorStore();
+  const { records, metrics, config } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, metrics: s.metrics, config: s.config }))
+  );
   const totalDays = config.field.growthDurationDays;
 
   // Utility to export SVG directly

@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { X, Award, Copy, Check, Code2, Bug } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 
 export const CitationModal: React.FC = () => {
-  const { isCitationModalOpen, toggleModal } = useSimulatorStore();
+  const { isCitationModalOpen, toggleModal } = useSimulatorStore(
+    useShallow((s) => ({ isCitationModalOpen: s.isCitationModalOpen, toggleModal: s.toggleModal }))
+  );
   const [copied, setCopied] = useState(false);
   const [authorName, setAuthorName] = useState('Khan, M.T.H.');
   const [institution, setInstitution] = useState(

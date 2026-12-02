@@ -87,6 +87,10 @@ interface SimulatorStore {
   importConfigJson: (jsonStr: string) => boolean;
 }
 
+const HISTORY_COALESCE_MS = 800;
+const MAX_HISTORY = 50;
+let lastHistoryPushMs = 0;
+
 // Initial simulation run
 const initialSimulation = runFullSimulation({
   config: BRRI_DEFAULT_CONFIG,
@@ -123,8 +127,17 @@ export const useSimulatorStore = create<SimulatorStore>((set, get) => ({
   updateConfig: (updater) => {
     const prev = get().config;
     const newConfig = updater(prev);
-    const newHistory = get().configHistory.slice(0, get().historyIndex + 1);
-    newHistory.push(newConfig);
+    // Coalesce rapid edits (typing in a field, dragging a slider) into one undo step, and cap
+    // the history so it cannot grow without bound.
+    const now = Date.now();
+    let newHistory = get().configHistory.slice(0, get().historyIndex + 1);
+    if (now - lastHistoryPushMs < HISTORY_COALESCE_MS && newHistory.length > 1) {
+      newHistory[newHistory.length - 1] = newConfig;
+    } else {
+      newHistory.push(newConfig);
+    }
+    lastHistoryPushMs = now;
+    if (newHistory.length > MAX_HISTORY) newHistory = newHistory.slice(-MAX_HISTORY);
 
     const sim = runFullSimulation({
       config: newConfig,

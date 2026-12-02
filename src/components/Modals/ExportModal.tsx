@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { X, Download, FileText, Archive, Table, Check, Copy } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
 export const ExportModal: React.FC = () => {
-  const { isExportModalOpen, toggleModal, records, metrics, config, allOutlierLogs } =
-    useSimulatorStore();
+  const { isExportModalOpen, toggleModal, records, metrics, config, allOutlierLogs } = useSimulatorStore(
+    useShallow((s) => ({ isExportModalOpen: s.isExportModalOpen, toggleModal: s.toggleModal, records: s.records, metrics: s.metrics, config: s.config, allOutlierLogs: s.allOutlierLogs }))
+  );
   const [copiedTable, setCopiedTable] = useState(false);
   const [isExportingZip, setIsExportingZip] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);

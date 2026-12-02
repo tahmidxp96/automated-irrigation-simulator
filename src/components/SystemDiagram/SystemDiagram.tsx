@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { SensorId } from '../../types';
 import {
   Battery,
@@ -22,14 +23,9 @@ import {
 } from '../HardwareSchematics';
 
 export const SystemDiagram: React.FC = () => {
-  const {
-    records,
-    currentDat,
-    config,
-    setActiveTab,
-    forcedMalfunctionSensor,
-    setForcedMalfunctionSensor,
-  } = useSimulatorStore();
+  const { records, currentDat, config, setActiveTab, forcedMalfunctionSensor, setForcedMalfunctionSensor } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, config: s.config, setActiveTab: s.setActiveTab, forcedMalfunctionSensor: s.forcedMalfunctionSensor, setForcedMalfunctionSensor: s.setForcedMalfunctionSensor }))
+  );
   const currentRecord = records[currentDat] || records[0];
 
   const [selectedSensorModal, setSelectedSensorModal] = useState<SensorId | null>(null);

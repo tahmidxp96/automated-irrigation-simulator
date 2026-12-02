@@ -1,4 +1,4 @@
-import * as ss from 'simple-statistics';
+import * as ss from './stats';
 import { OutlierMethod, OutlierLogEntry, SensorId } from '../types';
 import { SENSOR_MIN_RANGE_CM, SENSOR_MAX_RANGE_CM } from './sensorPhysics';
 

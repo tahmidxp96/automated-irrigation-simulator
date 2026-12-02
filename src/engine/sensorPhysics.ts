@@ -1,5 +1,5 @@
 import { SensorId, SensorModel, SensorPulseSample, SensorReading } from '../types';
-import * as ss from 'simple-statistics';
+import * as ss from './stats';
 import { SeededRandom } from './fieldRealism';
 
 /** Usable ultrasonic range inside the stilling tube (cm from transducer face). */

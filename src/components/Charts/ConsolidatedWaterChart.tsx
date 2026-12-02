@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 
 export const ConsolidatedWaterChart: React.FC = () => {
-  const { records, currentDat, setCurrentDat, config } = useSimulatorStore();
+  const { records, currentDat, setCurrentDat, config } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, setCurrentDat: s.setCurrentDat, config: s.config }))
+  );
   const [hoverDat, setHoverDat] = useState<number | null>(null);
 
   const activeDat = hoverDat !== null ? hoverDat : currentDat;
