@@ -117,6 +117,7 @@ export const BRRI_DEFAULT_CONFIG: SimulatorConfig = {
     transplantingDate: '2024-01-15', // Authentic Mymensingh Boro Season 2024
     irrigationMethod: 'Compare Both',
     sensorPlacement: 'Corner Quadrants',
+    percolationMmDay: 1.6,
   },
   power: {
     batteryCapacityMah: 2600,
@@ -128,6 +129,7 @@ export const BRRI_DEFAULT_CONFIG: SimulatorConfig = {
   safety: {
     maxPumpRuntimeMin: 60, // 60 minutes allows a full 50-minute refill of 25m3 on 500m2 plot
     antiCyclingMin: 120, // 2 hours anti-cycling
+    dadTriggerEnabled: true,
     commFailsafeHours: 1.5,
     dryRunProtection: true,
     overflowPrevention: true,
@@ -173,6 +175,7 @@ export const BANGLADESH_BORO_STATS = {
   standardConventionalWaterMm: 1162, // Typical continuous flooding requirement in Mymensingh (BAU trials)
   nationalBoroAreaHa: 4800000, // 4.8 million hectares in Bangladesh
   dieselCo2PerKwhKg: 0.72, // Grid/Diesel equivalent carbon factor in rural BD
+  gridCo2PerKwhKg: 0.67, // Approximate Bangladesh national grid emission factor (kg CO2 per kWh) for electric pumps
   ch4ReductionAwdPct: 38.5, // 30-48% IPCC standard reduction in rice methane under AWD
 };
 

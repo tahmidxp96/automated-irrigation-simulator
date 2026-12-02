@@ -6593,9 +6593,15 @@ export function getMymensinghWeatherSlice(startDateStr: string, days: number): M
   }
   const slice = MYMENSINGH_WEATHER_DATA.slice(startIndex, startIndex + days);
   if (slice.length < days) {
-    // If season extends past June 30, repeat final week pattern
-    const remainder = days - slice.length;
-    const padding = MYMENSINGH_WEATHER_DATA.slice(startIndex - remainder, startIndex);
+    // Season extends past the end of the dataset: repeat the final 7 days forward in time,
+    // advancing the date labels so the record stays chronological.
+    const tail = MYMENSINGH_WEATHER_DATA.slice(-7);
+    const last = new Date(MYMENSINGH_WEATHER_DATA[MYMENSINGH_WEATHER_DATA.length - 1].date + 'T00:00:00Z');
+    const padding: MymensinghDailyWeather[] = [];
+    for (let i = 0; i < days - slice.length; i++) {
+      const d = new Date(last.getTime() + (i + 1) * 86400000);
+      padding.push({ ...tail[i % tail.length], date: d.toISOString().slice(0, 10) });
+    }
     return [...slice, ...padding];
   }
   return slice;
