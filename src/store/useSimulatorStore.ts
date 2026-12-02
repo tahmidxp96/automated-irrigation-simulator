@@ -19,8 +19,7 @@ export type ActiveTab =
   | 'research'
   | 'outliers'
   | 'results'
-  | 'tutorial'
-  | 'thesis';
+  | 'tutorial';
 
 interface SimulatorStore {
   config: SimulatorConfig;
@@ -256,14 +255,7 @@ export const useSimulatorStore = create<SimulatorStore>((set, get) => ({
     }));
   },
 
-  setActiveTab: (tab) => {
-    // When switching to thesis, auto-collapse sidebar if on typical laptop width for spacious reading
-    if (tab === 'thesis' && window.innerWidth < 1440) {
-      set({ activeTab: tab, isSidebarOpen: false });
-    } else {
-      set({ activeTab: tab });
-    }
-  },
+  setActiveTab: (tab) => set({ activeTab: tab }),
   setCompareMode: (mode) => set({ compareMode: mode }),
   setTheme: (theme) => set({ theme }),
   toggleSidebar: () => set((state) => ({ isSidebarOpen: !state.isSidebarOpen })),

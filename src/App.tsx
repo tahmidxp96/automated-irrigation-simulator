@@ -18,7 +18,6 @@ import { CompareView } from './components/CompareView/CompareView';
 import {
   Activity,
   BarChart3,
-  BookOpen,
   Columns,
   Cpu,
   FileCheck2,
@@ -29,11 +28,10 @@ import {
   Zap,
   } from 'lucide-react';
 
-// Heavy, rarely-first-visited views and modals are code-split so KaTeX, jsPDF, JSZip and the
-// manuscript only download when the user opens them.
+// Heavy, rarely-first-visited views and modals are code-split so KaTeX, jsPDF and JSZip
+// only download when the user opens them.
 const ResearchFigures = lazy(() => import('./components/ResearchFigures/ResearchFigures').then((m) => ({ default: m.ResearchFigures })));
 const ConditionsView = lazy(() => import('./components/ConditionsView/ConditionsView').then((m) => ({ default: m.ConditionsView })));
-const ThesisView = lazy(() => import('./components/ThesisView/ThesisView').then((m) => ({ default: m.ThesisView })));
 const EquationModal = lazy(() => import('./components/Modals/EquationModal').then((m) => ({ default: m.EquationModal })));
 const TutorialModal = lazy(() => import('./components/Modals/TutorialModal').then((m) => ({ default: m.TutorialModal })));
 const CitationModal = lazy(() => import('./components/Modals/CitationModal').then((m) => ({ default: m.CitationModal })));
@@ -60,7 +58,6 @@ export function App() {
     { id: 'research', label: 'Figures', icon: FileCheck2 },
     { id: 'outliers', label: 'Outliers', icon: Filter },
     { id: 'results', label: 'Results', icon: Activity },
-    { id: 'thesis', label: 'Paper', icon: BookOpen },
   ];
 
   return (
@@ -104,9 +101,7 @@ export function App() {
 
         {/* Center Main Tabbed Workspace */}
         <main
-          className={`flex-1 flex flex-col overflow-y-auto bg-slate-950/60 ${
-            activeTab === 'thesis' ? 'p-1.5 sm:p-2.5 space-y-2' : 'p-3 sm:p-5 space-y-4'
-          }`}
+          className="flex-1 flex flex-col overflow-y-auto bg-slate-950/60 p-3 sm:p-5 space-y-4"
         >
           {/* Top Sub-Bar: Navigation Tabs + Compare Mode Toggle */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3 no-print">
@@ -158,15 +153,13 @@ export function App() {
             </div>
           </div>
 
-          {/* Persistent Growth Progress & Phenology Bar (hidden in thesis tab to give full focus to manuscript) */}
-          {activeTab !== 'thesis' && (
-            <div className="no-print">
-              <GrowthWidget />
-            </div>
-          )}
+          {/* Persistent Growth Progress & Phenology Bar */}
+          <div className="no-print">
+            <GrowthWidget />
+          </div>
 
-          {/* Conditional Side-by-Side Split View Banner (disabled on thesis and research figures to prevent visual crowding) */}
-          {compareMode === 'Side-by-Side' && activeTab !== 'thesis' && activeTab !== 'research' && (
+          {/* Conditional Side-by-Side Split View Banner (disabled on research figures to prevent visual crowding) */}
+          {compareMode === 'Side-by-Side' && activeTab !== 'research' && (
             <div className="mb-2 no-print">
               <CompareView />
             </div>
@@ -195,7 +188,6 @@ export function App() {
 
             {activeTab === 'results' && <ResultsDashboard />}
 
-            {activeTab === 'thesis' && <ThesisView />}
             </Suspense>
           </div>
         </main>
