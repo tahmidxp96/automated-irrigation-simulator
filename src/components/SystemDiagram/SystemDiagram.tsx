@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { SensorId } from '../../types';
 import {
   Battery,
@@ -10,9 +11,6 @@ import {
   RotateCw,
   Terminal,
   AlertTriangle,
-  Layers,
-  Zap,
-  GitBranch,
 } from 'lucide-react';
 import {
   SubstationSchematic,
@@ -22,14 +20,9 @@ import {
 } from '../HardwareSchematics';
 
 export const SystemDiagram: React.FC = () => {
-  const {
-    records,
-    currentDat,
-    config,
-    setActiveTab,
-    forcedMalfunctionSensor,
-    setForcedMalfunctionSensor,
-  } = useSimulatorStore();
+  const { records, currentDat, config, setActiveTab, forcedMalfunctionSensor, setForcedMalfunctionSensor } = useSimulatorStore(
+    useShallow((s) => ({ records: s.records, currentDat: s.currentDat, config: s.config, setActiveTab: s.setActiveTab, forcedMalfunctionSensor: s.forcedMalfunctionSensor, setForcedMalfunctionSensor: s.setForcedMalfunctionSensor }))
+  );
   const currentRecord = records[currentDat] || records[0];
 
   const [selectedSensorModal, setSelectedSensorModal] = useState<SensorId | null>(null);
@@ -94,7 +87,7 @@ export const SystemDiagram: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-white">Central ESP32 Decision Station</span>
               <span
-                className={`px-2 py-0.5 text-[10px] font-mono rounded-full border ${
+                className={`px-2 py-0.5 text-[11px] font-mono rounded-full border ${
                   currentRecord.fsmState === 'STATE_ACTUATION'
                     ? 'bg-sky-500/20 text-sky-400 border-sky-500/30'
                     : currentRecord.fsmState === 'STATE_FAULT'
@@ -112,13 +105,13 @@ export const SystemDiagram: React.FC = () => {
         {/* Consolidated Decision Card */}
         <div className="flex items-center gap-4 bg-slate-950/80 px-4 py-2 rounded-lg border border-slate-800 font-mono">
           <div>
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Standing Water (≥0)</span>
+            <span className="text-[11px] text-slate-400 uppercase tracking-wider block">Standing Water (≥0)</span>
             <span className="text-lg font-black text-emerald-400">
               {currentRecord.standingWaterLevelCm.toFixed(1)} cm
             </span>
           </div>
           <div className="border-l border-slate-800 pl-4">
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Root-Zone Perched</span>
+            <span className="text-[11px] text-slate-400 uppercase tracking-wider block">Root-Zone Perched</span>
             <span
               className={`text-lg font-black ${
                 currentRecord.perchedWaterLevelCm <= (currentRecord.triggerThresholdCm || -99)
@@ -130,7 +123,7 @@ export const SystemDiagram: React.FC = () => {
             </span>
           </div>
           <div className="border-l border-slate-800 pl-4">
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Safe Trigger</span>
+            <span className="text-[11px] text-slate-400 uppercase tracking-wider block">Safe Trigger</span>
             <span className="text-sm font-bold text-amber-400">
               {currentRecord.triggerThresholdCm !== null
                 ? `${currentRecord.triggerThresholdCm.toFixed(1)} cm`
@@ -138,15 +131,15 @@ export const SystemDiagram: React.FC = () => {
             </span>
           </div>
           <div className="border-l border-slate-800 pl-4 hidden sm:block">
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Valid Nodes</span>
+            <span className="text-[11px] text-slate-400 uppercase tracking-wider block">Valid Nodes</span>
             <span className="text-sm font-bold text-sky-400">
-              {currentRecord.validSensorsCount} / 5 Sub-Stations
+              {currentRecord.validSensorsCount} / 4 Sub-Stations
             </span>
           </div>
           <button
             onClick={() => setActiveTab('conditions')}
             className="flex items-center gap-1.5 px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-mono font-semibold transition-all hover:scale-105"
-            title="View firmware conditions & download Arduino code"
+            title="View firmware conditions & download Arduino code" aria-label="View firmware conditions & download Arduino code"
           >
             <Terminal className="w-3.5 h-3.5" />
             <span className="hidden lg:inline">ESP Conditions & Code →</span>
@@ -227,7 +220,7 @@ export const SystemDiagram: React.FC = () => {
 
         {/* Bund / Field Boundary */}
         <div className="absolute inset-8 border-2 border-dashed border-emerald-600/30 rounded-2xl pointer-events-none flex items-start justify-end p-3">
-          <span className="text-[10px] font-mono text-emerald-500/60 uppercase tracking-widest bg-slate-900/80 px-2 py-1 rounded border border-emerald-500/20">
+          <span className="text-[11px] font-mono text-emerald-500/60 uppercase tracking-widest bg-slate-900/80 px-2 py-1 rounded border border-emerald-500/20">
             BRRI dhan29 Plot: {config.field.plotAreaM2} m² (Boro Trial)
           </span>
         </div>
@@ -356,10 +349,10 @@ export const SystemDiagram: React.FC = () => {
                 }`}
               />
             </div>
-            <div className="text-[11px] font-mono text-slate-300">
+            <div className="text-xs font-mono text-slate-300">
               {config.pump.hp} HP • {config.pump.flowRate} m³/h
             </div>
-            <div className="text-[10px] text-slate-400">
+            <div className="text-[11px] text-slate-400">
               Status:{' '}
               <strong className={isPumping ? 'text-sky-400' : 'text-slate-400'}>
                 {isPumping ? 'PUMPING WATER' : 'STANDBY'}
@@ -388,7 +381,7 @@ export const SystemDiagram: React.FC = () => {
               <div className="flex flex-col items-center">
                 {/* Outlier Alert Indicator (Red X Badge) */}
                 {isOutlier && (
-                  <div className="absolute -top-7 px-2 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-lg animate-bounce z-30">
+                  <div className="absolute -top-7 px-2 py-0.5 bg-rose-600 text-white rounded-full text-[11px] font-bold tracking-wide flex items-center gap-1 shadow-lg animate-bounce z-30">
                     <XCircle className="w-3.5 h-3.5" />
                     <span>{forcedMalfunctionSensor === sId ? 'FAULT INJECTED' : 'OUTLIER REJECTED'}</span>
                   </div>
@@ -444,7 +437,7 @@ export const SystemDiagram: React.FC = () => {
 
                   {/* Sub-station Node Badge & Water depth label */}
                   <div className="text-center pt-0.5">
-                    <div className="flex items-center justify-between text-[10px] font-bold font-mono">
+                    <div className="flex items-center justify-between text-[11px] font-bold font-mono">
                       <span className="text-white">
                         {sId}
                       </span>
@@ -459,7 +452,7 @@ export const SystemDiagram: React.FC = () => {
                 </div>
 
                 {/* Subtext info */}
-                <div className="mt-1 px-2 py-0.5 bg-slate-900/90 rounded border border-slate-800 text-[10px] text-slate-400 font-mono text-center shadow">
+                <div className="mt-1 px-2 py-0.5 bg-slate-900/90 rounded border border-slate-800 text-[11px] text-slate-400 font-mono text-center shadow">
                   {isOutlier ? (
                     <span className="text-rose-400 font-semibold">Rejected Outlier</span>
                   ) : waterLevel >= 0 ? (
@@ -467,7 +460,7 @@ export const SystemDiagram: React.FC = () => {
                   ) : (
                     <span className="text-emerald-400 font-medium">Root-Zone Meniscus</span>
                   )}
-                  <span className="text-slate-500 ml-1">({reading.rssiDbm}dBm)</span>
+                  <span className="text-slate-400 ml-1">({reading.rssiDbm}dBm)</span>
                 </div>
               </div>
             </div>
@@ -486,9 +479,9 @@ export const SystemDiagram: React.FC = () => {
 
             {/* Hardware Contactor Relay Status */}
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-400 text-[11px]">Contactor Relay:</span>
+              <span className="text-slate-400 text-xs">Contactor Relay:</span>
               <div
-                className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase ${
                   isPumping
                     ? 'bg-sky-500 text-white shadow-md shadow-sky-950'
                     : 'bg-slate-800 text-slate-400 border border-slate-700'
@@ -501,14 +494,14 @@ export const SystemDiagram: React.FC = () => {
 
           {/* OLED Display Simulation */}
           <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs text-emerald-400 shadow-inner">
-            <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/80 pb-1 mb-1.5">
+            <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-1 mb-1.5">
               <span>ESP-NOW 2.4GHz Ch {config.sensorNetwork.espNowChannel}</span>
               <span>PDR: {currentRecord.pdrDailyPct}%</span>
             </div>
             <div className="space-y-1">
               <div className="flex justify-between">
                 <span className="text-slate-400">AWD Field Tubes (S1–S4):</span>
-                <span className="text-white text-[11px]">
+                <span className="text-white text-xs">
                   {currentRecord.sensorReadings.S1.waterLevelCm.toFixed(1)} | {currentRecord.sensorReadings.S2.waterLevelCm.toFixed(1)} | {currentRecord.sensorReadings.S3.waterLevelCm.toFixed(1)} | {currentRecord.sensorReadings.S4.waterLevelCm.toFixed(1)} cm
                 </span>
               </div>
@@ -537,12 +530,12 @@ export const SystemDiagram: React.FC = () => {
           </div>
 
           {/* Quick Manual Override Switches */}
-          <div className="flex items-center justify-between pt-3 text-[11px] text-slate-400">
+          <div className="flex items-center justify-between pt-3 text-xs text-slate-400">
             <span className="flex items-center gap-1">
               <Power className="w-3.5 h-3.5 text-emerald-400" />
               Mode: <strong className="text-slate-200">AUTOMATIC (AWD Rule)</strong>
             </span>
-            <span className="text-slate-500">Anti-Cycling: {config.safety.antiCyclingMin}m lock</span>
+            <span className="text-slate-400">Anti-Cycling: {config.safety.antiCyclingMin}m lock</span>
           </div>
         </div>
       </div>
@@ -559,7 +552,7 @@ export const SystemDiagram: React.FC = () => {
                   Sub-Station {selectedSensorModal}: Perforated AWD Tube Diagnostic
                 </span>
               </div>
-              <button
+              <button aria-label="Close"
                 onClick={() => setSelectedSensorModal(null)}
                 className="text-slate-400 hover:text-white"
               >
@@ -567,7 +560,7 @@ export const SystemDiagram: React.FC = () => {
               </button>
             </div>
 
-            <div className="p-2.5 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-[11px] text-emerald-200">
+            <div className="p-2.5 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-xs text-emerald-200">
               <strong>IRRI / BRRI Safe AWD-15 Standard Tube:</strong> 10 cm dia perforated PVC pipe sunk 20 cm into root-zone. Top-mounted ultrasonic transducer inside enclosed tube cap directly measures perched water table meniscus down to −20 cm without foliage interference or wave ripple.
             </div>
 
@@ -614,7 +607,7 @@ export const SystemDiagram: React.FC = () => {
                   9-Pulse Ultrasonic Burst (60ms interval, Direct Calibrated Linear Distance)
                 </span>
                 <div className="max-h-40 overflow-y-auto border border-slate-800 rounded-lg">
-                  <table className="w-full text-[11px] font-mono text-slate-300">
+                  <table className="w-full text-xs font-mono text-slate-300">
                     <thead className="bg-slate-950 text-slate-400 sticky top-0">
                       <tr>
                         <th className="p-1.5 text-left">Pulse</th>

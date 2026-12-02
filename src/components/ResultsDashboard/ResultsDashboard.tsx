@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { SensorId } from '../../types';
 import {
   Droplets,
@@ -15,11 +16,13 @@ import {
   Clock,
   Table,
 } from 'lucide-react';
-import * as ss from 'simple-statistics';
+import * as ss from '../../engine/stats';
 import { saveAs } from 'file-saver';
 
 export const ResultsDashboard: React.FC = () => {
-  const { metrics, records, config } = useSimulatorStore();
+  const { metrics, records, config } = useSimulatorStore(
+    useShallow((s) => ({ metrics: s.metrics, records: s.records, config: s.config }))
+  );
 
   // Export Pump Status Log CSV
   const handleExportPumpLogCsv = () => {
@@ -141,7 +144,7 @@ export const ResultsDashboard: React.FC = () => {
       {/* Section 1: 8 KPI Cards Grid */}
       <div>
         <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-          Key Performance Indicators (BRRI dhan29 Agronomic Trial)
+          Key Performance Indicators (BRRI dhan29, simulated season)
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {/* Card 1: Water Saved */}
@@ -158,7 +161,7 @@ export const ResultsDashboard: React.FC = () => {
                 {metrics.waterSavedMm} mm conserved
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
               Conv: {metrics.totalConvWaterMm}mm vs AWD: {metrics.totalAwdWaterMm}mm
             </div>
           </div>
@@ -177,7 +180,7 @@ export const ResultsDashboard: React.FC = () => {
                 AWD: {metrics.totalAwdEvents} vs Conv: {metrics.totalConvEvents}
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
               Reduced labor & canal maintenance
             </div>
           </div>
@@ -196,7 +199,7 @@ export const ResultsDashboard: React.FC = () => {
                 {metrics.energySavedPct}% electricity reduction
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
               Pump: {metrics.pumpEnergyAwdKwh} kWh used
             </div>
           </div>
@@ -209,14 +212,14 @@ export const ResultsDashboard: React.FC = () => {
             </div>
             <div>
               <span className="text-2xl font-black font-mono text-emerald-400">
-                ৳{metrics.costSavedBdt.toLocaleString()}
+                ৳{Math.round(metrics.costSavedBdt * (10000 / config.field.plotAreaM2)).toLocaleString()}/ha
               </span>
               <span className="text-xs font-mono text-slate-300 block">
-                Net farmer savings
+                Electricity saved per hectare
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
-              Tariff: ৳{config.pump.electricityCost}/kWh
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
+              Plot ({config.field.plotAreaM2} m²): ৳{metrics.costSavedBdt.toLocaleString()} · Tariff ৳{config.pump.electricityCost}/kWh
             </div>
           </div>
 
@@ -234,8 +237,8 @@ export const ResultsDashboard: React.FC = () => {
                 Conv: {metrics.waterProductivityConv} kg/m³
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
-              Yield: 7.2 t/ha potential
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
+              Yield assumed 7.2 t/ha for both plots
             </div>
           </div>
 
@@ -253,8 +256,8 @@ export const ResultsDashboard: React.FC = () => {
                 {metrics.waterSavedPct}% Aquifer withdrawal saved
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
-              National Scalability: {metrics.nationalSavingsBillionM3} Billion m³/yr
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
+              National scenario: {metrics.nationalSavingsBillionM3} billion m³/yr if scaled
             </div>
           </div>
 
@@ -272,7 +275,7 @@ export const ResultsDashboard: React.FC = () => {
                 {metrics.outlierRejectionRatePct}% filtered rate
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
               Method: {config.outlier.method}
             </div>
           </div>
@@ -280,19 +283,19 @@ export const ResultsDashboard: React.FC = () => {
           {/* Card 8: Sensor Agreement */}
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between">
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span className="font-semibold">Sensor Agreement</span>
+              <span className="font-semibold">Inter-sensor R² (model)</span>
               <CheckCircle className="w-4 h-4 text-indigo-400" />
             </div>
             <div>
               <span className="text-2xl font-black font-mono text-indigo-400">
-                R² = {metrics.sensorAgreementR2}
+                R² = {Number.isFinite(metrics.sensorAgreementR2) ? metrics.sensorAgreementR2 : '—'}
               </span>
               <span className="text-xs font-mono text-slate-300 block">
-                Multi-node consistency
+                S1 vs S2 (simulated)
               </span>
             </div>
-            <div className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 mt-2">
-              Spatial cross-correlation
+            <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 mt-2">
+              A property of the noise model, not a field validation
             </div>
           </div>
         </div>
@@ -311,7 +314,7 @@ export const ResultsDashboard: React.FC = () => {
               <tr>
                 <th className="p-2.5 text-left font-sans font-semibold">Agronomic & Hydraulic Metric</th>
                 <th className="p-2.5 text-center font-sans font-semibold text-sky-400">Automated AWD (Live Sim)</th>
-                <th className="p-2.5 text-center font-sans font-semibold text-rose-400">Conventional (BAU/BRRI Baseline)</th>
+                <th className="p-2.5 text-center font-sans font-semibold text-rose-400">Conventional (Simulated)</th>
                 <th className="p-2.5 text-center font-sans font-semibold text-white">Delta (Δ)</th>
                 <th className="p-2.5 text-right font-sans font-semibold text-emerald-400">Delta %</th>
               </tr>
@@ -352,8 +355,8 @@ export const ResultsDashboard: React.FC = () => {
               <tr className="hover:bg-slate-800/40">
                 <td className="p-2.5 font-sans font-medium text-white">Sub-Station Grid Power Draw</td>
                 <td className="p-2.5 text-center text-emerald-400 font-bold">0.0 kWh (100% Solar)</td>
-                <td className="p-2.5 text-center text-slate-500">N/A (No Sensors)</td>
-                <td className="p-2.5 text-center text-slate-500">0.0 kWh</td>
+                <td className="p-2.5 text-center text-slate-400">N/A (No Sensors)</td>
+                <td className="p-2.5 text-center text-slate-400">0.0 kWh</td>
                 <td className="p-2.5 text-right text-emerald-400 font-bold">Off-Grid</td>
               </tr>
               <tr className="hover:bg-slate-800/40">
@@ -386,8 +389,8 @@ export const ResultsDashboard: React.FC = () => {
             </tbody>
           </table>
         </div>
-        <p className="text-[10px] text-slate-400 italic pt-1">
-          * Conventional Flooding baseline represents the empirical whole-season benchmark for BRRI dhan29 documented in field trials by Bangladesh Agricultural University (BAU) Mymensingh & BRRI IWM Division (1,162 mm total water, 980 mm irrigation applied, 22 flooding cycles at 3–7 cm continuous submergence).
+        <p className="text-[11px] text-slate-400 italic pt-1">
+          * Conventional flooding is simulated on the same weather, soil and pump as the AWD plot: the field is re-flooded to 6 cm whenever standing water falls to 2 cm. All values on this page are model outputs, not field measurements.
         </p>
       </div>
 
@@ -400,7 +403,7 @@ export const ResultsDashboard: React.FC = () => {
               <h3 className="text-sm font-bold text-white">
                 BRRI dhan29 Phenological Water Requirement & Delivery Audit
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Authentic field benchmarks from BRRI Irrigation & Water Management Division & IRRI Safe-AWD
               </p>
             </div>
@@ -432,11 +435,11 @@ export const ResultsDashboard: React.FC = () => {
                 <tr key={stage.stageId} className="hover:bg-slate-800/40">
                   <td className="p-2.5 font-sans font-medium text-white">
                     <span className="block font-bold">{stage.stageName}</span>
-                    <span className="text-[10px] text-slate-400 font-normal">{stage.stageDescription}</span>
+                    <span className="text-[11px] text-slate-400 font-normal">{stage.stageDescription}</span>
                   </td>
                   <td className="p-2.5 text-center text-slate-400">
                     DAT {stage.datStart}–{stage.datEnd}
-                    <span className="block text-[10px] text-slate-500">({stage.days} days)</span>
+                    <span className="block text-[11px] text-slate-400">({stage.days} days)</span>
                   </td>
                   <td className="p-2.5 text-center text-slate-300">
                     {stage.dailyRequirementMm} mm/d
@@ -458,11 +461,11 @@ export const ResultsDashboard: React.FC = () => {
                   </td>
                   <td className="p-2.5 text-right">
                     {stage.isMet ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         100% MET ✓
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                         DEFICIT
                       </span>
                     )}
@@ -491,7 +494,7 @@ export const ResultsDashboard: React.FC = () => {
                   ).toFixed(1)}%
                 </td>
                 <td className="p-2.5 text-right">
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400">
                     ALL MET ✓
                   </span>
                 </td>
@@ -577,7 +580,7 @@ export const ResultsDashboard: React.FC = () => {
             <button
               onClick={handleExportPumpLogCsv}
               className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
-              title="Download pump status and runtime log as CSV"
+              title="Download pump status and runtime log as CSV" aria-label="Download pump status and runtime log as CSV"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Pump Log (CSV)</span>
@@ -585,7 +588,7 @@ export const ResultsDashboard: React.FC = () => {
             <button
               onClick={handleExportRawSensorsCsv}
               className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
-              title="Download raw multi-sensor readings as CSV"
+              title="Download raw multi-sensor readings as CSV" aria-label="Download raw multi-sensor readings as CSV"
             >
               <Table className="w-3.5 h-3.5" />
               <span>Download Raw Sensors (CSV)</span>
@@ -620,7 +623,7 @@ export const ResultsDashboard: React.FC = () => {
                     <tr key={r.dat} className="hover:bg-slate-850/50">
                       <td className="p-2.5 font-bold text-sky-400">EV-{idx + 1}</td>
                       <td className="p-2.5 text-slate-200">
-                        DAT {r.dat} <span className="text-slate-400 text-[11px]">({r.dateStr})</span>
+                        DAT {r.dat} <span className="text-slate-400 text-xs">({r.dateStr})</span>
                       </td>
                       <td className="p-2.5 font-sans text-white font-medium">{r.stageName}</td>
                       <td className="p-2.5 text-center text-rose-400 font-bold">
@@ -657,7 +660,7 @@ export const ResultsDashboard: React.FC = () => {
             <span className="text-xl font-black font-mono text-emerald-400">
               {metrics.groundwaterSavedM3Ha.toLocaleString()} m³/ha
             </span>
-            <p className="text-[10px] text-slate-500">Protects depleted Madhupur Tract aquifers</p>
+            <p className="text-[11px] text-slate-400">Protects depleted Madhupur Tract aquifers</p>
           </div>
 
           <div className="p-3.5 bg-slate-950/60 rounded-xl border border-emerald-900/40 space-y-1">
@@ -665,7 +668,7 @@ export const ResultsDashboard: React.FC = () => {
             <span className="text-xl font-black font-mono text-sky-400">
               {metrics.energySavedKwh.toFixed(1)} kWh
             </span>
-            <p className="text-[10px] text-slate-500">{metrics.energySavedPct.toFixed(1)}% electricity saving vs. continuous flooding</p>
+            <p className="text-[11px] text-slate-400">{metrics.energySavedPct.toFixed(1)}% electricity saving vs. continuous flooding</p>
           </div>
 
           <div className="p-3.5 bg-slate-950/60 rounded-xl border border-emerald-900/40 space-y-1">
@@ -673,7 +676,7 @@ export const ResultsDashboard: React.FC = () => {
             <span className="text-xl font-black font-mono text-teal-400">
               ~{metrics.methaneReductionPct}%
             </span>
-            <p className="text-[10px] text-slate-500">Periodic soil aeration stops methanogenesis</p>
+            <p className="text-[11px] text-slate-400">Periodic soil aeration stops methanogenesis</p>
           </div>
 
           <div className="p-3.5 bg-slate-950/60 rounded-xl border border-emerald-900/40 space-y-1">
@@ -681,7 +684,7 @@ export const ResultsDashboard: React.FC = () => {
             <span className="text-xl font-black font-mono text-amber-400">
               {metrics.nationalSavingsBillionM3} Billion m³
             </span>
-            <p className="text-[10px] text-slate-500">Across 4.8 million ha national Boro area</p>
+            <p className="text-[11px] text-slate-400">Across 4.8 million ha national Boro area</p>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, ShieldCheck, Cpu, Clock, Activity } from 'lucide-react';
+import { ShieldCheck, Clock, Activity } from 'lucide-react';
 
 export const GatewaySchematic: React.FC = () => {
   return (
@@ -33,7 +33,7 @@ export const GatewaySchematic: React.FC = () => {
       {/* Vector Circuit Schematic Canvas */}
       <div className="w-full overflow-x-auto bg-white rounded-xl border border-neutral-200 p-2 sm:p-4 text-center">
         <img
-          src="/figures/fig_gateway_schematic.svg"
+          src={`${import.meta.env.BASE_URL}figures/fig_gateway_schematic.svg`}
           alt="Fig. 2: Gateway Hardware Architecture"
           className="w-full h-auto max-h-[500px] object-contain mx-auto"
         />

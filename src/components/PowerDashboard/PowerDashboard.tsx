@@ -1,9 +1,12 @@
 import React from 'react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Zap, Gauge, ShieldCheck, DollarSign, Clock } from 'lucide-react';
 
 export const PowerDashboard: React.FC = () => {
-  const { metrics, records, config, currentDat } = useSimulatorStore();
+  const { metrics, records, config, currentDat } = useSimulatorStore(
+    useShallow((s) => ({ metrics: s.metrics, records: s.records, config: s.config, currentDat: s.currentDat }))
+  );
   const currentRecord = records[currentDat] || records[0];
 
   // Pure pump electromechanical & hydraulic calculations
@@ -43,7 +46,7 @@ export const PowerDashboard: React.FC = () => {
               <Zap className="w-3.5 h-3.5 text-amber-400" />
               Pump Motor Power
             </span>
-            <span className="text-emerald-400 font-mono text-[10px]">Active Grid Draw</span>
+            <span className="text-emerald-400 font-mono text-[11px]">Active Grid Draw</span>
           </div>
 
           <div className="py-2.5 space-y-2">
@@ -55,7 +58,7 @@ export const PowerDashboard: React.FC = () => {
               <span className="text-xs font-mono text-emerald-400 font-bold">{config.pump.hp} HP Motor</span>
             </div>
 
-            <div className="space-y-1 text-[11px] font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+            <div className="space-y-1 text-xs font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800">
               <div className="flex justify-between text-slate-300">
                 <span>Hydraulic Power (Pₕ):</span>
                 <strong className="text-sky-400">{hydraulicKw} kW</strong>
@@ -64,14 +67,14 @@ export const PowerDashboard: React.FC = () => {
                 <span>Combined Efficiency (η):</span>
                 <strong className="text-emerald-400">{combinedEff}%</strong>
               </div>
-              <div className="flex justify-between text-slate-400 text-[10px]">
+              <div className="flex justify-between text-slate-400 text-[11px]">
                 <span>Flow: {config.pump.flowRate} m³/h</span>
                 <span>Head: {config.pump.totalHead} m</span>
               </div>
             </div>
           </div>
 
-          <div className="flex justify-between text-[10px] font-mono pt-1.5 border-t border-slate-800 text-slate-400">
+          <div className="flex justify-between text-[11px] font-mono pt-1.5 border-t border-slate-800 text-slate-400">
             <span>Motor: {config.pump.motorEfficiency}%</span>
             <span className="text-amber-400">Pump: {config.pump.pumpEfficiency}%</span>
           </div>
@@ -84,7 +87,7 @@ export const PowerDashboard: React.FC = () => {
               <Gauge className="w-3.5 h-3.5 text-sky-400" />
               Pump Energy (kWh)
             </span>
-            <span className="text-emerald-400 font-mono text-[10px]">
+            <span className="text-emerald-400 font-mono text-[11px]">
               -{metrics.energySavedPct}% Saved
             </span>
           </div>
@@ -114,7 +117,7 @@ export const PowerDashboard: React.FC = () => {
             })}
           </div>
 
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
+          <div className="flex justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800">
             <span>AWD: <strong className="text-sky-400">{pumpAwdKwh} kWh</strong></span>
             <span>Conv: <strong className="text-rose-400">{pumpConvKwh} kWh</strong></span>
           </div>
@@ -127,7 +130,7 @@ export const PowerDashboard: React.FC = () => {
               <Clock className="w-3.5 h-3.5 text-emerald-400" />
               Runtime & Volume
             </span>
-            <span className="text-emerald-400 font-mono text-[10px]">
+            <span className="text-emerald-400 font-mono text-[11px]">
               {metrics.totalAwdEvents} AWD Events
             </span>
           </div>
@@ -145,7 +148,7 @@ export const PowerDashboard: React.FC = () => {
               </span>
             </div>
 
-            <div className="space-y-1 text-[11px] font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+            <div className="space-y-1 text-xs font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800">
               <div className="flex justify-between text-slate-300">
                 <span>Total Water Pumped:</span>
                 <strong className="text-emerald-400">{totalAwdVolumeM3} m³</strong>
@@ -154,7 +157,7 @@ export const PowerDashboard: React.FC = () => {
                 <span>Avg Runtime / Event:</span>
                 <strong className="text-sky-400">{avgRuntimePerEventMin} min</strong>
               </div>
-              <div className="flex justify-between text-slate-400 text-[10px]">
+              <div className="flex justify-between text-slate-400 text-[11px]">
                 <span>Water Saved vs Conv:</span>
                 <span className="text-emerald-400 font-bold">
                   {(totalConvVolumeM3 - totalAwdVolumeM3).toFixed(1)} m³ ({metrics.waterSavedPct}%)
@@ -163,7 +166,7 @@ export const PowerDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
+          <div className="flex justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800">
             <span>Flow: {config.pump.flowRate} m³/h</span>
             <span className="text-emerald-400">Events: -{metrics.eventsReduced} vs Conv</span>
           </div>
@@ -176,7 +179,7 @@ export const PowerDashboard: React.FC = () => {
               <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
               Electricity Tariff & Cost
             </span>
-            <span className="text-slate-400 font-mono text-[10px]">
+            <span className="text-slate-400 font-mono text-[11px]">
               {config.pump.electricityCost} BDT/kWh
             </span>
           </div>
@@ -188,12 +191,12 @@ export const PowerDashboard: React.FC = () => {
             <span className="text-xs text-slate-300 block font-medium">
               Net Financial Savings ({metrics.energySavedPct}%)
             </span>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[11px] text-slate-400">
               AWD: ৳{metrics.costAwdBdt.toLocaleString()} vs Conv Benchmark: ৳{metrics.costConvBdt.toLocaleString()}
             </p>
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex justify-between text-[11px] font-mono text-slate-400">
+          <div className="pt-2 border-t border-slate-800 flex justify-between text-xs font-mono text-slate-400">
             <span>Plot: ৳{(metrics.costSavedBdt).toLocaleString()}</span>
             <span className="text-emerald-400">
               Per Ha: ৳{Math.round(metrics.costSavedBdt * (10000 / config.field.plotAreaM2)).toLocaleString()}
@@ -227,7 +230,7 @@ export const PowerDashboard: React.FC = () => {
         {/* Live Sub-Station Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-xs font-mono text-slate-300">
-            <thead className="text-[11px] text-slate-400 bg-slate-950/60 border-b border-slate-800">
+            <thead className="text-xs text-slate-400 bg-slate-950/60 border-b border-slate-800">
               <tr>
                 <th className="p-2 text-left">Sub-Station</th>
                 <th className="p-2 text-center">Standing Water Depth</th>
@@ -296,11 +299,11 @@ export const PowerDashboard: React.FC = () => {
                     </td>
                     <td className="p-2 text-right">
                       {isOutlier ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
                           OUTLIER DISCARDED
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                           NORMAL (ACTIVE)
                         </span>
                       )}

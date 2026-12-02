@@ -90,9 +90,9 @@ export const QUADRANT_SEEPAGE_MULTIPLIER: Record<'S1' | 'S2' | 'S3' | 'S4', numb
 export function calculateDynamicInfiltrationMm(
   standingCm: number,
   daysSinceDisappearance: number,
-  daysSinceReflood: number
+  daysSinceReflood: number,
+  baseSeepage: number = 1.6 // Baseline percolation in well-puddled Mymensingh silt loam (mm/day)
 ): number {
-  const baseSeepage = 1.6; // Baseline percolation in well-puddled Mymensingh silt loam (mm/day)
   const headEffect = standingCm > 0 ? standingCm * 0.18 : 0; // Hydrostatic head effect
 
   // If currently ponded, check if we are in the post-drying crack-filling phase
@@ -109,7 +109,9 @@ export function calculateDynamicInfiltrationMm(
   // When standing water is zero, perched water table depletion rate
   if (standingCm <= 0) {
     // Slower unsaturated drainage as capillary tension increases
-    return Math.max(0.8, 1.2 - daysSinceDisappearance * 0.08);
+    // Scaled to the ponded baseline (1.2 mm/day at the default 1.6 mm/day)
+    const dryScale = baseSeepage / 1.6;
+    return Math.max(0.8 * dryScale, (1.2 - daysSinceDisappearance * 0.08) * dryScale);
   }
 
   return Number((baseSeepage + headEffect + crackSurgeMm).toFixed(2));

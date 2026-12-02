@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import katex from 'katex';
+import 'katex/dist/katex.min.css';
 import { X, BookOpen } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 
 interface KatexFormulaProps {
   formula: string;
@@ -28,7 +30,9 @@ export const KatexFormula: React.FC<KatexFormulaProps> = ({ formula, displayMode
 };
 
 export const EquationModal: React.FC = () => {
-  const { isEquationsModalOpen, toggleModal } = useSimulatorStore();
+  const { isEquationsModalOpen, toggleModal } = useSimulatorStore(
+    useShallow((s) => ({ isEquationsModalOpen: s.isEquationsModalOpen, toggleModal: s.toggleModal }))
+  );
 
   if (!isEquationsModalOpen) return null;
 
@@ -46,7 +50,7 @@ export const EquationModal: React.FC = () => {
               <p className="text-xs text-slate-400">Formal specifications for ultrasonic physics, hydraulics, outlier rejection & agronomics</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('equations', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >

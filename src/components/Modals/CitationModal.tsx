@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { X, Award, Copy, Check, Code2, Bug } from 'lucide-react';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 
 export const CitationModal: React.FC = () => {
-  const { isCitationModalOpen, toggleModal } = useSimulatorStore();
+  const { isCitationModalOpen, toggleModal } = useSimulatorStore(
+    useShallow((s) => ({ isCitationModalOpen: s.isCitationModalOpen, toggleModal: s.toggleModal }))
+  );
   const [copied, setCopied] = useState(false);
   const [authorName, setAuthorName] = useState('Khan, M.T.H.');
   const [institution, setInstitution] = useState(
@@ -12,7 +15,7 @@ export const CitationModal: React.FC = () => {
 
   if (!isCitationModalOpen) return null;
 
-  const citationText = `${authorName} (2026). Automated Precision AWD Irrigation Simulator for BRRI dhan29 with 4-Sensor Outlier Rejection (v1.0.0) [Software]. ${institution}. https://github.com/tahmidxp96/awd-irrigation-simulator`;
+  const citationText = `${authorName} (2026). Automated Precision AWD Irrigation Simulator for BRRI dhan29 with 4-Sensor Outlier Rejection (v1.0.0) [Software]. ${institution}. https://github.com/tahmidxp96/automated-irrigation-simulator`;
 
   const bibtexText = `@software{khan2026awd,
   author = {${authorName}},
@@ -20,7 +23,7 @@ export const CitationModal: React.FC = () => {
   version = {1.0.0},
   year = {2026},
   institution = {${institution}},
-  url = {https://github.com/tahmidxp96/awd-irrigation-simulator}
+  url = {https://github.com/tahmidxp96/automated-irrigation-simulator}
 }`;
 
   const handleCopy = (text: string) => {
@@ -43,7 +46,7 @@ export const CitationModal: React.FC = () => {
               <p className="text-xs text-slate-400">Version 1.0.0 • Released September 2026</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => toggleModal('citation', false)}
             className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
@@ -104,7 +107,7 @@ export const CitationModal: React.FC = () => {
                 {copied ? 'Copied' : 'Copy BibTeX'}
               </button>
             </div>
-            <pre className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono leading-relaxed text-emerald-400 overflow-x-auto select-all">
+            <pre className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono leading-relaxed text-emerald-400 overflow-x-auto select-all">
               {bibtexText}
             </pre>
           </div>
@@ -157,7 +160,7 @@ export const CitationModal: React.FC = () => {
                 <div>
                   <strong className="text-white">Open-Meteo ERA5 Mymensingh Reanalysis (2023–2024):</strong>{' '}
                   <span className="text-slate-400">
-                    Authentic empirical dataset for Mymensingh (24.7471°N, 90.4203°E) encompassing daily solar radiation, photoperiod daylight hours, sunshine duration, morning mist index, precipitation, and ambient temperature. Zero synthetic mock data.
+                    Daily ERA5 reanalysis weather for Mymensingh (24.7471°N, 90.4203°E): solar radiation, daylight hours, sunshine duration, precipitation and temperature, with a derived morning-mist index. Reanalysis is a model product, not station measurements (Hersbach et al., 2020).
                   </span>
                 </div>
               </li>

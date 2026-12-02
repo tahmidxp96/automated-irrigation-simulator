@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { useSimulatorStore, ActiveTab } from './store/useSimulatorStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Navbar } from './components/Navbar/Navbar';
 import { Sidebar } from './components/Sidebar/Sidebar';
 import { GrowthWidget } from './components/GrowthWidget/GrowthWidget';
@@ -9,18 +10,10 @@ import { SensorSmallMultiples } from './components/Charts/SensorSmallMultiples';
 import { CumulativeWaterChart } from './components/Charts/CumulativeWaterChart';
 import { PumpingGantt } from './components/Charts/PumpingGantt';
 import { PowerDashboard } from './components/PowerDashboard/PowerDashboard';
-import { ResearchFigures } from './components/ResearchFigures/ResearchFigures';
 import { OutlierLog } from './components/OutlierLog/OutlierLog';
 import { ResultsDashboard } from './components/ResultsDashboard/ResultsDashboard';
 import { CompareView } from './components/CompareView/CompareView';
-import { ConditionsView } from './components/ConditionsView/ConditionsView';
-import { ThesisView } from './components/ThesisView/ThesisView';
 
-import { EquationModal } from './components/Modals/EquationModal';
-import { TutorialModal } from './components/Modals/TutorialModal';
-import { CitationModal } from './components/Modals/CitationModal';
-import { ExportModal } from './components/Modals/ExportModal';
-import { CalendarModal } from './components/Modals/CalendarModal';
 
 import {
   Activity,
@@ -34,31 +27,40 @@ import {
   Terminal,
   X,
   Zap,
-  PanelLeftClose,
-  PanelLeft,
-} from 'lucide-react';
+  } from 'lucide-react';
+
+// Heavy, rarely-first-visited views and modals are code-split so KaTeX, jsPDF, JSZip and the
+// manuscript only download when the user opens them.
+const ResearchFigures = lazy(() => import('./components/ResearchFigures/ResearchFigures').then((m) => ({ default: m.ResearchFigures })));
+const ConditionsView = lazy(() => import('./components/ConditionsView/ConditionsView').then((m) => ({ default: m.ConditionsView })));
+const ThesisView = lazy(() => import('./components/ThesisView/ThesisView').then((m) => ({ default: m.ThesisView })));
+const EquationModal = lazy(() => import('./components/Modals/EquationModal').then((m) => ({ default: m.EquationModal })));
+const TutorialModal = lazy(() => import('./components/Modals/TutorialModal').then((m) => ({ default: m.TutorialModal })));
+const CitationModal = lazy(() => import('./components/Modals/CitationModal').then((m) => ({ default: m.CitationModal })));
+const ExportModal = lazy(() => import('./components/Modals/ExportModal').then((m) => ({ default: m.ExportModal })));
+const CalendarModal = lazy(() => import('./components/Modals/CalendarModal').then((m) => ({ default: m.CalendarModal })));
+
+const TabFallback = () => (
+  <div className="p-8 text-center text-sm text-slate-400" role="status">
+    Loading…
+  </div>
+);
 
 export function App() {
-  const {
-    activeTab,
-    setActiveTab,
-    compareMode,
-    setCompareMode,
-    theme,
-    isSidebarOpen,
-    toggleSidebar,
-  } = useSimulatorStore();
+  const { activeTab, setActiveTab, compareMode, setCompareMode, theme, isSidebarOpen, isEquationsModalOpen, isTutorialModalOpen, isCitationModalOpen, isExportModalOpen, isCalendarModalOpen } = useSimulatorStore(
+    useShallow((s) => ({ activeTab: s.activeTab, setActiveTab: s.setActiveTab, compareMode: s.compareMode, setCompareMode: s.setCompareMode, theme: s.theme, isSidebarOpen: s.isSidebarOpen, isEquationsModalOpen: s.isEquationsModalOpen, isTutorialModalOpen: s.isTutorialModalOpen, isCitationModalOpen: s.isCitationModalOpen, isExportModalOpen: s.isExportModalOpen, isCalendarModalOpen: s.isCalendarModalOpen }))
+  );
   const [isSidebarMobileOpen, setIsSidebarMobileOpen] = useState(false);
 
   const tabs: { id: ActiveTab; label: string; icon: React.FC<{ className?: string }> }[] = [
-    { id: 'diagram', label: 'Field & System Diagram', icon: Cpu },
-    { id: 'conditions', label: 'ESP Conditions & Firmware', icon: Terminal },
-    { id: 'charts', label: 'Time-Series Charts', icon: BarChart3 },
-    { id: 'power', label: 'Pump Energy & Cost', icon: Zap },
-    { id: 'research', label: 'Research Figures (1-9)', icon: FileCheck2 },
-    { id: 'outliers', label: 'Outlier Rejection Log', icon: Filter },
-    { id: 'results', label: 'Results & Performance Audit', icon: Activity },
-    { id: 'thesis', label: 'Research Paper & Thesis', icon: BookOpen },
+    { id: 'diagram', label: 'Field & System', icon: Cpu },
+    { id: 'conditions', label: 'Firmware', icon: Terminal },
+    { id: 'charts', label: 'Charts', icon: BarChart3 },
+    { id: 'power', label: 'Energy & Cost', icon: Zap },
+    { id: 'research', label: 'Figures', icon: FileCheck2 },
+    { id: 'outliers', label: 'Outliers', icon: Filter },
+    { id: 'results', label: 'Results', icon: Activity },
+    { id: 'thesis', label: 'Paper', icon: BookOpen },
   ];
 
   return (
@@ -75,7 +77,7 @@ export function App() {
           <button
             onClick={() => setIsSidebarMobileOpen(!isSidebarMobileOpen)}
             className="p-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl flex items-center justify-center"
-            title="Toggle Parameter Controls"
+            title="Toggle Parameter Controls" aria-label="Toggle Parameter Controls"
           >
             {isSidebarMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -110,21 +112,6 @@ export function App() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3 no-print">
             {/* Tab navigation pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full">
-              {/* Desktop Sidebar Toggle Pill */}
-              <button
-                onClick={toggleSidebar}
-                className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-semibold cursor-pointer transition-colors shadow-sm shrink-0"
-                title={isSidebarOpen ? 'Hide Parameters (Expand Workspace)' : 'Show Parameters'}
-              >
-                {isSidebarOpen ? (
-                  <PanelLeftClose className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <PanelLeft className="w-3.5 h-3.5 text-emerald-400" />
-                )}
-                <span className="text-[11px] hidden xl:inline">
-                  {isSidebarOpen ? 'Hide Controls' : 'Controls'}
-                </span>
-              </button>
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -187,6 +174,7 @@ export function App() {
 
           {/* Active Tab Contents */}
           <div className="flex-1 space-y-4">
+            <Suspense fallback={<TabFallback />}>
             {activeTab === 'diagram' && <SystemDiagram />}
             {activeTab === 'conditions' && <ConditionsView />}
 
@@ -208,17 +196,20 @@ export function App() {
             {activeTab === 'results' && <ResultsDashboard />}
 
             {activeTab === 'thesis' && <ThesisView />}
+            </Suspense>
           </div>
         </main>
       </div>
 
       {/* Global Modals */}
       <div className="no-print">
-        <EquationModal />
-        <TutorialModal />
-        <CitationModal />
-        <ExportModal />
-        <CalendarModal />
+        <Suspense fallback={null}>
+          {isEquationsModalOpen && <EquationModal />}
+          {isTutorialModalOpen && <TutorialModal />}
+          {isCitationModalOpen && <CitationModal />}
+          {isExportModalOpen && <ExportModal />}
+          {isCalendarModalOpen && <CalendarModal />}
+        </Suspense>
       </div>
     </div>
   );

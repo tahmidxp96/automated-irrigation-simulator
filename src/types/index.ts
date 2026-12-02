@@ -78,6 +78,7 @@ export interface FieldConfig {
   transplantingDate: string; // def "2026-01-15"
   irrigationMethod: IrrigationMethod;
   sensorPlacement: SensorPlacement;
+  percolationMmDay?: number; // Ponded percolation + seepage baseline shared by both plots (mm/day)
   customCoordinates?: Array<{ x: number; y: number }>;
 }
 
@@ -92,6 +93,7 @@ export interface PowerConfig {
 export interface SafetyConfig {
   maxPumpRuntimeMin: number; // 15-120, def 45
   antiCyclingMin: number; // 30-240, def 120
+  dadTriggerEnabled?: boolean; // Days-After-Disappearance backup trigger (3-DAD tillering, 2-DAD grain filling)
   commFailsafeHours: number; // def 1.5
   dryRunProtection: boolean; // def true
   overflowPrevention: boolean; // def true

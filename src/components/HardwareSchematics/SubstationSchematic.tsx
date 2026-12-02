@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sun, Battery, Cpu, Radio, ShieldCheck, Zap } from 'lucide-react';
+import { Sun, Cpu, Radio } from 'lucide-react';
 
 export const SubstationSchematic: React.FC = () => {
   return (
@@ -33,7 +33,7 @@ export const SubstationSchematic: React.FC = () => {
       {/* Vector Circuit Schematic Canvas */}
       <div className="w-full overflow-x-auto bg-white rounded-xl border border-neutral-200 p-2 sm:p-4 text-center">
         <img
-          src="/figures/fig_substation_schematic.svg"
+          src={`${import.meta.env.BASE_URL}figures/fig_substation_schematic.svg`}
           alt="Fig. 1: Sub-Station Hardware Architecture"
           className="w-full h-auto max-h-[500px] object-contain mx-auto"
         />
