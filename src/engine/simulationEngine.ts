@@ -8,10 +8,11 @@ import {
   OutlierLogEntry,
   FSMState,
   SensorId,
+  GrowthStageThreshold,
 } from '../types';
-import { BANGLADESH_BORO_STATS, BRRI_DHAN29_CONVENTIONAL_BENCHMARK } from './constants';
+import { BANGLADESH_BORO_STATS } from './constants';
 import { getMymensinghWeatherSlice } from '../data/mymensinghWeatherData';
-import { simulateSensorMeasurement } from './sensorPhysics';
+import { simulateSensorMeasurement, SENSOR_MIN_RANGE_CM, SENSOR_MAX_RANGE_CM } from './sensorPhysics';
 import { evaluateOutliersAndConsolidate, RawSensorInput } from './outlierRejection';
 import { updateFSM } from './fsm';
 import {
@@ -43,6 +44,8 @@ export function runFullSimulation(options: RunSimulationOptions): {
   const convEvents: PumpingEvent[] = [];
 
   const totalDays = config.field.growthDurationDays;
+  // Ponded-soil percolation baseline shared by the AWD and conventional plots (mm/day)
+  const percolationMmDay = config.field.percolationMmDay ?? 1.6;
   const transplantingDateStr = config.field.transplantingDate || '2024-01-15';
 
   // Seeded PRNG for reproducible, realistic stochastic field telemetry
@@ -75,6 +78,8 @@ export function runFullSimulation(options: RunSimulationOptions): {
   let minutesSinceLastPumping = 9999;
   let daysSinceDisappearance = 0; // Tracks Days After Disappearance (DAD) of ponded water
   let daysSinceReflood = 999; // Tracks soil crack swelling recovery after irrigation
+  let lastValidStandingCm = Math.max(0, baseTransplantPondingCm);
+  let lastValidPerchedCm = baseTransplantPondingCm;
 
   // Track stage-wise water delivered (rainfall + AWD irrigation) to meet BRRI dhan29 requirements
   const stageTrackers: Record<string, { rainfallMm: number; irrigationAwdMm: number }> = {};
@@ -112,46 +117,12 @@ export function runFullSimulation(options: RunSimulationOptions): {
       config.thresholds.find((t) => dat >= t.datStart && dat <= t.datEnd) ||
       config.thresholds[config.thresholds.length - 1];
 
-    // BRRI dhan29 FAO-56 Crop Coefficient (Kc):
-    // Stage-specific crop water uptake
-    let cropKc = 1.05;
-    if (dat <= 14) {
-      // Establishment
-      cropKc = 1.05;
-    } else if (dat <= 65) {
-      // Active Tillering
-      cropKc = Number((1.05 + ((dat - 14) / 51) * 0.12).toFixed(2)); // 1.05 to 1.17
-    } else if (dat <= 90) {
-      // Panicle Initiation
-      cropKc = Number((1.17 + ((dat - 65) / 25) * 0.08).toFixed(2)); // 1.17 to 1.25
-    } else if (dat <= 105) {
-      // Flowering (Peak transpiration)
-      cropKc = 1.25;
-    } else if (dat <= 140) {
-      // Grain Filling (DAT 106-140, 35 days: milky to hard dough starch accumulation)
-      cropKc = Number((1.25 - ((dat - 105) / 35) * 0.25).toFixed(2)); // 1.25 to 1.00
-    } else {
-      // Ripening / Terminal Drainage (DAT 141-157, 17 days: senescence to harvest)
-      cropKc = Number((1.00 - ((dat - 140) / (totalDays - 140)) * 0.35).toFixed(2)); // 1.00 to 0.65
-    }
+    // BRRI dhan29 FAO-56 crop coefficient (Kc) and canopy height, interpolated within the
+    // configured growth stage so that edited stage windows or season length stay consistent.
+    const { cropKc, canopyHeightCm } = getCropState(stage, dat);
 
     // Crop Evapotranspiration ETc = Kc * ET0 (mm/day)
-    // Directly driven by solar radiation, daylight duration, temperature, and mist suppression
     const etcMm = Number((cropKc * et0Mm).toFixed(2));
-
-    // Crop Canopy Height (Logistic S-curve)
-    let canopyHeightCm = 15;
-    if (dat <= 14) {
-      canopyHeightCm = 15 + (dat / 14) * 8;
-    } else if (dat <= 65) {
-      canopyHeightCm = 23 + ((dat - 14) / 51) * 45;
-    } else if (dat <= 90) {
-      canopyHeightCm = 68 + ((dat - 65) / 25) * 28;
-    } else if (dat <= 110) {
-      canopyHeightCm = 96 + ((dat - 90) / 20) * 14;
-    } else {
-      canopyHeightCm = 110 - ((dat - 110) / (totalDays - 110)) * 5;
-    }
 
     // 3. Dynamic Hydrostatic & Soil Crack AWD Infiltration
     daysSinceReflood++;
@@ -165,7 +136,8 @@ export function runFullSimulation(options: RunSimulationOptions): {
     const seepageMm = calculateDynamicInfiltrationMm(
       currentStandingCm,
       daysSinceDisappearance,
-      daysSinceReflood
+      daysSinceReflood,
+      percolationMmDay
     );
 
     // Net daily water balance flux (mm) per quadrant (ETc + Seepage - Effective Rain)
@@ -301,7 +273,7 @@ export function runFullSimulation(options: RunSimulationOptions): {
         waterLevelCm: s1Reading.waterLevelCm,
         perchedWaterLevelCm: s1Reading.perchedWaterLevelCm,
         rawDistanceCm: s1Reading.rawDistanceCm,
-        isValidPhysicalRange: s1Reading.rawDistanceCm >= 15 && s1Reading.rawDistanceCm <= 60,
+        isValidPhysicalRange: s1Reading.rawDistanceCm >= SENSOR_MIN_RANGE_CM && s1Reading.rawDistanceCm <= SENSOR_MAX_RANGE_CM,
         packetLoss: s1Reading.packetLoss || s1Ignored,
         batteryLow: false,
         isTubeSensor: true,
@@ -311,7 +283,7 @@ export function runFullSimulation(options: RunSimulationOptions): {
         waterLevelCm: s2Reading.waterLevelCm,
         perchedWaterLevelCm: s2Reading.perchedWaterLevelCm,
         rawDistanceCm: s2Reading.rawDistanceCm,
-        isValidPhysicalRange: s2Reading.rawDistanceCm >= 15 && s2Reading.rawDistanceCm <= 60,
+        isValidPhysicalRange: s2Reading.rawDistanceCm >= SENSOR_MIN_RANGE_CM && s2Reading.rawDistanceCm <= SENSOR_MAX_RANGE_CM,
         packetLoss: s2Reading.packetLoss || s2Ignored,
         batteryLow: false,
         isTubeSensor: true,
@@ -321,7 +293,7 @@ export function runFullSimulation(options: RunSimulationOptions): {
         waterLevelCm: s3Reading.waterLevelCm,
         perchedWaterLevelCm: s3Reading.perchedWaterLevelCm,
         rawDistanceCm: s3Reading.rawDistanceCm,
-        isValidPhysicalRange: s3Reading.rawDistanceCm >= 15 && s3Reading.rawDistanceCm <= 60,
+        isValidPhysicalRange: s3Reading.rawDistanceCm >= SENSOR_MIN_RANGE_CM && s3Reading.rawDistanceCm <= SENSOR_MAX_RANGE_CM,
         packetLoss: s3Reading.packetLoss || s3Ignored,
         batteryLow: false,
         isTubeSensor: true,
@@ -331,7 +303,7 @@ export function runFullSimulation(options: RunSimulationOptions): {
         waterLevelCm: s4Reading.waterLevelCm,
         perchedWaterLevelCm: s4Reading.perchedWaterLevelCm,
         rawDistanceCm: s4Reading.rawDistanceCm,
-        isValidPhysicalRange: s4Reading.rawDistanceCm >= 15 && s4Reading.rawDistanceCm <= 60,
+        isValidPhysicalRange: s4Reading.rawDistanceCm >= SENSOR_MIN_RANGE_CM && s4Reading.rawDistanceCm <= SENSOR_MAX_RANGE_CM,
         packetLoss: s4Reading.packetLoss || s4Ignored,
         batteryLow: false,
         isTubeSensor: true,
@@ -372,6 +344,16 @@ export function runFullSimulation(options: RunSimulationOptions): {
 
     allOutlierLogs.push(...outlierResult.outlierLogEntries);
 
+    // With zero valid sensors the station has no trustworthy measurement: hold the last valid
+    // consolidated value for display; the FSM enters STATE_FAULT and blocks the pump.
+    if (outlierResult.validSensors.length === 0) {
+      outlierResult.consolidatedWaterLevelCm = lastValidStandingCm;
+      outlierResult.consolidatedPerchedLevelCm = lastValidPerchedCm;
+    } else {
+      lastValidStandingCm = outlierResult.consolidatedWaterLevelCm;
+      lastValidPerchedCm = outlierResult.consolidatedPerchedLevelCm;
+    }
+
     // 6. Ultrasonic Standing Water & DAD (Days After Disappearance) Tracking
     const standingWater = outlierResult.consolidatedWaterLevelCm;
     if (standingWater <= 0.2) {
@@ -380,21 +362,20 @@ export function runFullSimulation(options: RunSimulationOptions): {
       daysSinceDisappearance = 0;
     }
 
-    // Direct agronomic DAD trigger:
-    // In Active Tillering: 3-DAD (3 days after water disappears, equiv to -15 cm root-zone depth)
-    // In Grain Filling: 2-DAD (2 days after water disappears, equiv to -10 cm root-zone depth)
-    const isDadTriggered =
-      minutesSinceLastPumping >= config.safety.antiCyclingMin &&
-      ((stage.id === 'active_tillering' && daysSinceDisappearance >= 3) ||
-       (stage.id === 'grain_filling' && daysSinceDisappearance >= 2));
-
     // ESP32 Central Station Finite-State Machine Decision
     minutesSinceLastPumping = (dat - lastPumpingDat) * 1440; // 1 day = 1440 minutes
+
+    // Direct agronomic DAD (Days After Disappearance) trigger:
+    // Active Tillering: 3-DAD; Grain Filling: 2-DAD (equivalent to a -15 cm / -10 cm root-zone depth)
+    const isDadTriggered =
+      (config.safety.dadTriggerEnabled ?? true) &&
+      ((stage.id === 'active_tillering' && daysSinceDisappearance >= 3) ||
+      (stage.id === 'grain_filling' && daysSinceDisappearance >= 2));
 
     // Central decision evaluates root-zone depletion when standing water is 0
     const evalDecisionLevel = outlierResult.consolidatedPerchedLevelCm;
 
-    const fsmResult = updateFSM({
+    const fsmInput = {
       currentState: currentFSMState,
       dat,
       maxDat: totalDays,
@@ -402,13 +383,20 @@ export function runFullSimulation(options: RunSimulationOptions): {
       triggerThresholdCm: stage.triggerCm,
       targetDepthCm: stage.targetMaxCm,
       validSensorsCount: outlierResult.validSensors.length,
-      isConservativeTrigger: outlierResult.isConservativeTrigger,
+      isConservativeTrigger: outlierResult.isConservativeTrigger || isDadTriggered,
       minutesSinceLastPumping,
       antiCyclingMin: config.safety.antiCyclingMin,
       dryRunDetected: false,
       isPumpingActive: false,
       dwellRemainingMin: 0,
-    });
+    };
+    // Settlement dwell (30 min) and pre-checks complete well within one daily step, so the
+    // FSM is advanced through those transient states within the same day.
+    let fsmResult = updateFSM(fsmInput);
+    for (let guard = 0; guard < 3 && (fsmResult.nextState === 'STATE_PRE_CHECKS' || (fsmResult.nextState === 'STATE_IDLE' && currentFSMState === 'STATE_SETTLEMENT')); guard++) {
+      currentFSMState = fsmResult.nextState;
+      fsmResult = updateFSM({ ...fsmInput, currentState: currentFSMState });
+    }
 
     currentFSMState = fsmResult.nextState;
 
@@ -422,18 +410,10 @@ export function runFullSimulation(options: RunSimulationOptions): {
     let pumpRuntimeAwdMin = 0;
     let pumpEnergyAwdKwh = 0;
 
-    // True Safe AWD Trigger condition:
-    // 1. Stage has active irrigation threshold (stage.triggerCm !== null)
-    // 2. Anti-cycling safety timer has elapsed
-    // 3. Consolidated root-zone perched level has receded to or below the stage trigger threshold (e.g. -15 cm)
-    // 4. In sensitive Flowering stage, threshold is +2.0 cm continuous standing water to protect anthesis
-    const isAwdThresholdReached =
-      stage.triggerCm !== null &&
-      minutesSinceLastPumping >= config.safety.antiCyclingMin &&
-      evalDecisionLevel <= stage.triggerCm;
-
-    // Trigger pump if FSM says so or sensor-based AWD threshold reached
-    if (fsmResult.shouldStartPump || currentFSMState === 'STATE_ACTUATION' || isAwdThresholdReached) {
+    // The pump runs only when the FSM energises it (never in FAULT or INACTIVE). The FSM fires when
+    // any valid tube reaches the stage trigger (conservative rule) or the DAD rule is met, after
+    // the anti-cycling timer has elapsed.
+    if (fsmResult.shouldStartPump) {
       isPumpingAwd = true;
       lastPumpingDat = dat;
       daysSinceDisappearance = 0; // Reset DAD counter after irrigation reflood
@@ -443,7 +423,6 @@ export function runFullSimulation(options: RunSimulationOptions): {
       const targetCm = stage.targetMaxCm;
       const initialDepthCm = outlierResult.consolidatedPerchedLevelCm;
 
-      let waterAddedAwdMm: number;
       if (initialDepthCm < 0) {
         // Two-phase refill: satiate soil pore space up to soil surface + establish target standing pool
         const poreRefillMm = Math.abs(initialDepthCm) * 10 * 0.16;
@@ -520,9 +499,10 @@ export function runFullSimulation(options: RunSimulationOptions): {
     let pumpRuntimeConvMin = 0;
     let pumpEnergyConvKwh = 0;
 
-    if (dat < 141) {
-      // Continuous standing water percolation (Darcy head effect) + crop ETc
-      const convSeepageMm = 2.4 + convLevelCm * 0.20;
+    const ripeningStart = config.thresholds.find((t) => t.triggerCm === null)?.datStart ?? totalDays + 1;
+    if (dat < ripeningStart) {
+      // Same infiltration model as the AWD plot (continuously ponded, so no crack surge)
+      const convSeepageMm = calculateDynamicInfiltrationMm(convLevelCm, 0, 999, percolationMmDay);
       const convNetLossMm = etcMm + convSeepageMm - effectiveRainfallMm;
       convLevelCm = Math.max(0, convLevelCm - convNetLossMm / 10);
 
@@ -536,10 +516,12 @@ export function runFullSimulation(options: RunSimulationOptions): {
         convLevelCm = targetConvCm;
 
         const volumeConvM3 = Number(((config.field.plotAreaM2 * waterAddedConvMm) / 1000).toFixed(2));
-        const runtimeHoursConv = volumeConvM3 / config.pump.flowRate;
+        const convDischarge = getSimulatedPumpDischarge(config.pump.flowRate, rng);
+        const runtimeHoursConv = volumeConvM3 / convDischarge.flowRateM3h;
         pumpRuntimeConvMin = Number((runtimeHoursConv * 60).toFixed(1));
         const basePowerKw = (config.pump.hp * 0.746) / (config.pump.motorEfficiency / 100);
-        pumpEnergyConvKwh = Number((basePowerKw * runtimeHoursConv).toFixed(2));
+        const convPowerKw = basePowerKw * (convDischarge.voltageFactor >= 1.0 ? 1.02 : 0.98);
+        pumpEnergyConvKwh = Number((convPowerKw * runtimeHoursConv).toFixed(2));
         const costConvEventBdt = Number((pumpEnergyConvKwh * config.pump.electricityCost).toFixed(2));
 
         convEvent = {
@@ -564,7 +546,7 @@ export function runFullSimulation(options: RunSimulationOptions): {
       }
     } else {
       // Terminal drainage pre-harvest (DAT >= 141)
-      const convNetLossMm = etcMm + 1.6 - effectiveRainfallMm;
+      const convNetLossMm = etcMm + calculateDynamicInfiltrationMm(convLevelCm, 0, 999, percolationMmDay) - effectiveRainfallMm;
       convLevelCm = Math.max(0, convLevelCm - convNetLossMm / 10);
     }
 
@@ -679,10 +661,12 @@ export function runFullSimulation(options: RunSimulationOptions): {
   const costAwdBdt = Number((cumEnergyAwdKwh * config.pump.electricityCost).toFixed(0));
   const costSavedBdt = costConvBdt - costAwdBdt;
 
+  // ASSUMPTION (not simulated): the same grain yield under Safe AWD and continuous flooding,
+  // following the no-yield-penalty finding for Safe AWD-15. Both WP values use this yield.
   const grainYieldKgHa = BANGLADESH_BORO_STATS.potentialYieldKgHa; // 7200 kg/ha
-  // Water productivity: WP = Yield / (10 * W_total) (kg/m3)
+  // Irrigation water productivity: WP = Yield / (10 * W_irrigation) (kg/m3), computed for both plots
   const wpAwd = Number((grainYieldKgHa / (10 * cumWaterAwdMm)).toFixed(3));
-  const wpConv = BRRI_DHAN29_CONVENTIONAL_BENCHMARK.waterProductivityKgPerM3; // 0.62 kg/m3
+  const wpConv = Number((grainYieldKgHa / (10 * totalConvWaterMm)).toFixed(3));
 
   // Battery life calculation: Hours = Capacity_mAh * 0.8 / I_avg_mA
   const activeSec = config.power.activeTimeSec;
@@ -713,7 +697,7 @@ export function runFullSimulation(options: RunSimulationOptions): {
   // Inter-sensor agreement (R2 correlation between S1 and S2)
   const s1Vals = records.map((r) => r.sensorReadings.S1.waterLevelCm);
   const s2Vals = records.map((r) => r.sensorReadings.S2.waterLevelCm);
-  let sensorAgreementR2 = 0.94;
+  let sensorAgreementR2 = Number.NaN;
   try {
     const linearRegressionLine = ss.linearRegression(s1Vals.map((v, i) => [v, s2Vals[i]]));
     const regressionFn = ss.linearRegressionLine(linearRegressionLine);
@@ -724,13 +708,13 @@ export function runFullSimulation(options: RunSimulationOptions): {
       ).toFixed(2)
     );
   } catch {
-    sensorAgreementR2 = 0.94;
+    sensorAgreementR2 = Number.NaN;
   }
 
   // Environmental Impact
   const groundwaterSavedM3Ha = Math.round(waterSavedMm * 10);
   const co2AvoidedKgHa = Math.round(
-    (energySavedKwh * (10000 / config.field.plotAreaM2)) * BANGLADESH_BORO_STATS.dieselCo2PerKwhKg
+    (energySavedKwh * (10000 / config.field.plotAreaM2)) * BANGLADESH_BORO_STATS.gridCo2PerKwhKg
   );
   const nationalSavingsBillionM3 = Number(
     ((groundwaterSavedM3Ha * BANGLADESH_BORO_STATS.nationalBoroAreaHa) / 1e9).toFixed(2)
@@ -824,4 +808,27 @@ export function runFullSimulation(options: RunSimulationOptions): {
     awdEvents,
     convEvents,
   };
+}
+
+/**
+ * Stage-relative crop coefficient (FAO-56 single Kc) and canopy height for BRRI dhan29.
+ * Values are interpolated across the configured stage window, so the curves follow
+ * user-edited stage boundaries and season length.
+ */
+const STAGE_CROP_CURVES: Record<string, { kc: [number, number]; canopyCm: [number, number] }> = {
+  establishment: { kc: [1.05, 1.05], canopyCm: [15, 23] },
+  active_tillering: { kc: [1.05, 1.17], canopyCm: [23, 68] },
+  panicle_initiation: { kc: [1.17, 1.25], canopyCm: [68, 96] },
+  flowering: { kc: [1.25, 1.25], canopyCm: [96, 110] },
+  grain_filling: { kc: [1.25, 1.0], canopyCm: [110, 107] },
+  ripening: { kc: [1.0, 0.65], canopyCm: [107, 105] },
+};
+
+export function getCropState(stage: GrowthStageThreshold, dat: number): { cropKc: number; canopyHeightCm: number } {
+  const curve = STAGE_CROP_CURVES[stage.id] ?? { kc: [1.1, 1.1], canopyCm: [80, 80] };
+  const span = Math.max(1, stage.datEnd - stage.datStart);
+  const f = Math.min(1, Math.max(0, (dat - stage.datStart) / span));
+  const cropKc = Number((curve.kc[0] + (curve.kc[1] - curve.kc[0]) * f).toFixed(2));
+  const canopyHeightCm = curve.canopyCm[0] + (curve.canopyCm[1] - curve.canopyCm[0]) * f;
+  return { cropKc, canopyHeightCm };
 }
