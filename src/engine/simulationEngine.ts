@@ -433,15 +433,25 @@ export function runFullSimulation(options: RunSimulationOptions): {
         waterAddedAwdMm = Number((deltaDepthCm * 10).toFixed(1));
       }
 
+      // Rural grid voltage & pump discharge fluctuation (+/- 3% to 6% variation)
+      const { flowRateM3h, voltageFactor } = getSimulatedPumpDischarge(config.pump.flowRate, rng);
+      let runtimeHours = (config.field.plotAreaM2 * waterAddedAwdMm) / 1000 / flowRateM3h;
+
+      // Maximum-runtime watchdog: the firmware cuts the pump at maxPumpRuntimeMin even if the
+      // target depth has not been reached; the field is then only partly refilled.
+      const maxRuntimeHours = config.safety.maxPumpRuntimeMin / 60;
+      let refillFraction = 1;
+      if (runtimeHours > maxRuntimeHours) {
+        refillFraction = maxRuntimeHours / runtimeHours;
+        runtimeHours = maxRuntimeHours;
+        waterAddedAwdMm = Number(((flowRateM3h * runtimeHours * 1000) / config.field.plotAreaM2).toFixed(1));
+      }
+
       // Record irrigation delivered to stage
       stageTrackers[stage.id].irrigationAwdMm += waterAddedAwdMm;
 
       // Event volume V = Area (m2) * waterAdded (m)
       const volumeM3 = Number(((config.field.plotAreaM2 * waterAddedAwdMm) / 1000).toFixed(2));
-      
-      // Rural grid voltage & pump discharge fluctuation (+/- 3% to 6% variation)
-      const { flowRateM3h, voltageFactor } = getSimulatedPumpDischarge(config.pump.flowRate, rng);
-      const runtimeHours = volumeM3 / flowRateM3h;
       pumpRuntimeAwdMin = Number((runtimeHours * 60).toFixed(1));
 
       // Electric pump power with slight rural grid voltage dependency
@@ -481,10 +491,22 @@ export function runFullSimulation(options: RunSimulationOptions): {
 
       // Hydraulic advance wave from delivery pipe at S1 corner
       // Water front advances across puddled mud, leaving a realistic transient gradient
-      s1Level = Number((targetCm + 0.35 + rng.nextGaussian(0, 0.10)).toFixed(2));
-      s2Level = Number((targetCm + 0.10 + rng.nextGaussian(0, 0.10)).toFixed(2));
-      s4Level = Number((targetCm - 0.10 + rng.nextGaussian(0, 0.10)).toFixed(2));
-      s3Level = Number((targetCm - 0.35 + rng.nextGaussian(0, 0.10)).toFixed(2));
+      // Level actually reached (equals the target unless the watchdog cut the pump early)
+      let reachedCm = targetCm;
+      if (refillFraction < 1) {
+        if (initialDepthCm < 0) {
+          const poreMm = Math.abs(initialDepthCm) * 10 * 0.16;
+          reachedCm = waterAddedAwdMm <= poreMm
+            ? initialDepthCm + waterAddedAwdMm / (10 * 0.16)
+            : (waterAddedAwdMm - poreMm) / 10;
+        } else {
+          reachedCm = initialDepthCm + waterAddedAwdMm / 10;
+        }
+      }
+      s1Level = Number((reachedCm + 0.35 + rng.nextGaussian(0, 0.10)).toFixed(2));
+      s2Level = Number((reachedCm + 0.10 + rng.nextGaussian(0, 0.10)).toFixed(2));
+      s4Level = Number((reachedCm - 0.10 + rng.nextGaussian(0, 0.10)).toFixed(2));
+      s3Level = Number((reachedCm - 0.35 + rng.nextGaussian(0, 0.10)).toFixed(2));
 
       currentFSMState = 'STATE_SETTLEMENT';
     }

@@ -11,19 +11,19 @@ eqs = {
     'eq_2_3': r'ET_c = K_c \times ET_0',
     'eq_2_4': r'D_{\mathrm{echo}} = \frac{v(T) \times t_{\mathrm{echo}}}{2}',
     'eq_2_5': r'v(T) = 331.3 \times \sqrt{1 + \frac{T}{273.15}} \approx 331.3 + 0.606 \times T',
-    'eq_2_6': r'L_{\mathrm{water}} = \max\left(0.0,\; H_{\mathrm{mount}} - D_{\mathrm{echo}}\right)',
+    'eq_2_6': r'L_{\mathrm{tube}} = H_{\mathrm{mount}} - D_{\mathrm{echo}}',
     'eq_2_7': r'S_p(t) = S_{\mathrm{base}} + c_h \cdot L_{\mathrm{water}}(t) + S_{\mathrm{crack}}(\mathrm{DAD}, \Delta t_{\mathrm{reflood}})',
     'eq_2_8': r'WL_{\mathrm{cons}} = \mathrm{Median}\left\{S_1, S_2, S_3, S_4\right\}',
-    'eq_2_9': r'\left| S_i - WL_{\mathrm{cons}} \right| > 2.5\text{ cm}',
-    'eq_2_10': r'WP = \frac{Y}{10 \times (I_{\mathrm{total}} + P_{\mathrm{eff}})}',
-    'eq_2_11': r'P_{\mathrm{pump}} = \frac{\mathrm{HP} \times 0.746}{\eta} = \frac{2.0 \times 0.746}{0.78} = 1.913\text{ kW}',
+    'eq_2_9': r'\left| S_i - \overline{S}_{\mathrm{mid}} \right| > 3.5\text{ cm}',
+    'eq_2_10': r'WP_I = \frac{Y}{10 \times I_{\mathrm{total}}}',
+    'eq_2_11': r'P_{\mathrm{pump}} = \frac{\mathrm{HP} \times 0.746}{\eta_m} = \frac{3.0 \times 0.746}{0.85} = 2.633\text{ kW}',
     'eq_2_12': r'E_{\mathrm{pump}} = P_{\mathrm{pump}} \times t_{\mathrm{hours}}',
     'eq_3_1': r'\text{Accuracy (\%)} = 100 - \left( \frac{|D_{\mathrm{sensor}} - D_{\mathrm{scale}}|}{D_{\mathrm{scale}}} \right) \times 100'
 }
 
 for name, expr in eqs.items():
     # Render with Mathtext
-    fig = plt.figure(figsize=(10, 1.2))
+    fig = plt.figure(figsize=(16, 1.2))
     fig.patch.set_alpha(0.0)
     
     # Place text
