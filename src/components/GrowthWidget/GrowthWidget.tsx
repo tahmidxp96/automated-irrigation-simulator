@@ -53,12 +53,12 @@ export const GrowthWidget: React.FC = () => {
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm sm:text-base font-bold text-white">{currentRecord.stageName}</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
               {currentRecord.triggerThresholdCm !== null
                 ? `Safe AWD: ${currentRecord.triggerThresholdCm} cm`
                 : 'Terminal Drain'}
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 flex items-center gap-1">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 flex items-center gap-1">
               <Droplet className="w-2.5 h-2.5 text-sky-400" />
               <span>BRRI Req: <strong>{currentRecord.stageDeliveredWaterMm}</strong>/{currentRecord.stageRequiredWaterMm} mm ({currentRecord.stageFulfillmentPct}% {currentRecord.stageFulfillmentPct >= 100 ? '✓' : ''})</span>
             </span>
@@ -69,13 +69,13 @@ export const GrowthWidget: React.FC = () => {
             <span>Seepage: <strong className="text-slate-200">{currentRecord.seepageMm} mm/d</strong></span>
           </div>
           <div className="flex items-center gap-2 pt-0.5">
-            <span className="text-[11px] text-slate-400">AWD Tubes:</span>
+            <span className="text-xs text-slate-400">AWD Tubes:</span>
             {(['S1', 'S2', 'S3', 'S4'] as const).map((sId) => {
               const isOutlier = currentRecord.sensorReadings[sId].isOutlier;
               return (
                 <div
                   key={sId}
-                  className={`flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-mono font-bold ${
+                  className={`flex items-center gap-1 px-1.5 py-0.2 rounded text-[11px] font-mono font-bold ${
                     isOutlier
                       ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                       : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
@@ -100,7 +100,7 @@ export const GrowthWidget: React.FC = () => {
         {/* Date & Location */}
         <div className="flex items-center gap-1.5 text-slate-300">
           <Compass className="w-3.5 h-3.5 text-emerald-400" />
-          <span className="text-[11px] text-slate-400">Mymensingh:</span>
+          <span className="text-xs text-slate-400">Mymensingh:</span>
           <strong className="text-white">{currentRecord.dateStr}</strong>
         </div>
 
@@ -137,7 +137,7 @@ export const GrowthWidget: React.FC = () => {
       {/* Right: Pump Status & Water Depletion Summary */}
       <div className="flex items-center gap-3 shrink-0">
         <div className="text-right font-mono hidden lg:block">
-          <div className="text-[10px] text-slate-400 uppercase tracking-wider">Perched Level</div>
+          <div className="text-[11px] text-slate-400 uppercase tracking-wider">Perched Level</div>
           <div className={`text-sm font-bold ${currentRecord.perchedWaterLevelCm <= (currentRecord.triggerThresholdCm || -99) ? 'text-rose-400' : 'text-emerald-400'}`}>
             {currentRecord.perchedWaterLevelCm.toFixed(1)} cm
           </div>
@@ -152,7 +152,7 @@ export const GrowthWidget: React.FC = () => {
         >
           <RotateCw className={`w-4 h-4 ${currentRecord.isPumpingAwd ? 'animate-spin' : ''}`} />
           <div className="text-left">
-            <span className="block text-[10px] text-slate-400 uppercase">AWD Pump</span>
+            <span className="block text-[11px] text-slate-400 uppercase">AWD Pump</span>
             <strong className="text-white">
               {currentRecord.isPumpingAwd ? 'RUNNING' : 'IDLE'}
             </strong>
