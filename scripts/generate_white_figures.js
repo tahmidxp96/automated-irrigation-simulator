@@ -4,7 +4,7 @@ import { execSync } from 'child_process';
 
 const figuresDir = path.resolve('public/figures');
 
-// List of the four core academic architecture and decision diagrams
+// List of the four core architecture and decision diagrams
 const files = [
   { name: 'fig_substation_schematic', width: 2200, height: 1000 },
   { name: 'fig_gateway_schematic', width: 2200, height: 1040 },
