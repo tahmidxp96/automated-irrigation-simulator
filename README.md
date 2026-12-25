@@ -81,7 +81,7 @@ All figures below are simulation outputs for the default configuration (transpla
 | ⚡ **Energy & Cost** | Pump energy and electricity cost per event, plus the solar and battery budget of the sensor nodes. |
 | 🧪 **Outliers** | Every reading rejected by the range gate or consensus filter, which sensor it came from, and why it was rejected. Inject sensor faults from the toolbar to stress-test the filter. |
 | 🏁 **Results** | Season KPIs and a head-to-head AWD vs conventional table, including stage-by-stage water supply against BRRI requirements. |
-| 🖼️ **Figures** | Publication-quality figures generated from the current run. |
+| 🖼️ **Figures** | High-resolution figures generated from the current run. |
 | 🎛️ **Everything is adjustable** | Pump, sensor network, outlier method, field, stage thresholds, safety rules and power settings live in the sidebar, with undo and redo, a season picker, side-by-side compare mode and CSV/PDF/ZIP export. |
 | 🔁 **Deterministic** | Every random draw uses a seeded generator, so the same settings always reproduce the same season. |
 
@@ -199,7 +199,7 @@ Credentials have been removed from the firmware. Set your own Blynk token and Wi
 │   ├── components/      # React UI: tabs, charts, schematics, modals
 │   ├── store/           # Zustand store
 │   └── data/            # ERA5 weather data
-├── public/figures/      # publication figures and schematics used by the app
+├── public/figures/      # figures and schematics used by the app
 ├── scripts/             # figure generation helpers
 ├── firmware/            # 2021 prototype firmware (credentials removed)
 ├── docs-2021/           # 2021 prototype reports and calibration
