@@ -42,7 +42,7 @@ export const CitationModal: React.FC = () => {
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Project Metadata & Academic Citation</h2>
+              <h2 className="text-lg font-bold text-white">Project Info & Software Citation</h2>
               <p className="text-xs text-slate-400">Version 1.0.0 • Released September 2026</p>
             </div>
           </div>
@@ -81,7 +81,7 @@ export const CitationModal: React.FC = () => {
           {/* Formatted Citation */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-400">APA / IEEE Citation Format</span>
+              <span className="text-xs font-semibold uppercase text-slate-400">Citation Text</span>
               <button
                 onClick={() => handleCopy(citationText)}
                 className="flex items-center gap-1 text-xs text-amber-400 hover:text-amber-300 font-medium"

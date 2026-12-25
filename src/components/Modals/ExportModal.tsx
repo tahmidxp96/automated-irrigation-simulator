@@ -296,7 +296,7 @@ export const ExportModal: React.FC = () => {
       // README
       zip.file(
         'README.txt',
-        `AWD Irrigation Simulator for BRRI dhan29 - Academic Research Dataset\n` +
+        `AWD Irrigation Simulator for BRRI dhan29 - Simulation Dataset\n` +
           `Variety: BRRI dhan29 (Boro Season 157-day Phenology)\n` +
           `Climatology: Authentic Mymensingh Meteorology (2023-2024 ERA5 Reanalysis)\n` +
           `Date Generated: ${new Date().toISOString()}\n\n` +
@@ -509,7 +509,7 @@ export const ExportModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">Export Agronomic Data & Reports</h2>
-              <p className="text-xs text-slate-400">Download research data, comprehensive PDF report, or publication ZIP</p>
+              <p className="text-xs text-slate-400">Download research data, comprehensive PDF report, or figures ZIP</p>
             </div>
           </div>
           <button aria-label="Close"

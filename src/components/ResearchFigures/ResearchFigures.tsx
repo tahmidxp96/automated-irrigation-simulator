@@ -40,7 +40,7 @@ export const ResearchFigures: React.FC = () => {
     const url = URL.createObjectURL(svgBlob);
 
     img.onload = () => {
-      ctx.fillStyle = '#ffffff'; // pure white background for academic publication clarity
+      ctx.fillStyle = '#ffffff'; // pure white background for clean exports
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
@@ -98,10 +98,10 @@ export const ResearchFigures: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            Publication-Quality Scientific Research Figures (Figs 1–9)
+            High-Resolution Research Figures (Figs 1–9)
           </h2>
           <p className="text-xs text-slate-400">
-            Rendered to IEEE / Elsevier Agronomy journal formatting specifications with individual 300 DPI PNG and vector SVG export.
+            Generated from the current run, with individual 300 DPI PNG and vector SVG export.
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20">

@@ -233,7 +233,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => toggleModal('citation', true)}
             className="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 text-xs flex items-center gap-1"
-            title="Academic Citation & Project Info" aria-label="Academic Citation & Project Info"
+            title="Project Info & Citation" aria-label="Project Info & Citation"
           >
             <Award className="w-3.5 h-3.5 text-amber-400" />
             <span className="hidden md:inline">Cite</span>
